@@ -63,6 +63,7 @@ def parse_arguments(argv: list[str] | None = None) -> argparse.Namespace:
         ("gopcua", "gopcua (pinned Go)"),
         ("async-opcua", "async-opcua (pinned Rust)"),
         ("node-opcua-fronts", "node-opcua with CPU-1 front threads (needs --node)"),
+        ("node-opcua-fronts-2", "node-opcua with 2 front threads (needs --node)"),
     ):
         parser.add_argument(f"--{name}", action="store_true", help=f"also build the optional {label} workers")
     return parser.parse_args(argv)

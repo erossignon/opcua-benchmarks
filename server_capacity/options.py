@@ -20,7 +20,7 @@ from common.options import ConfigOption, one_of, uniform, varying, whole_number
 
 DEFAULT_IMPLEMENTATIONS = ("open62541", "o6-python", "asyncua", "ua-dotnet", "node-opcua")
 # The optional server-only SDKs (common/sdk_workers.py) are opt-in.
-IMPLEMENTATIONS = DEFAULT_IMPLEMENTATIONS + ("milo", "s2opc", "gopcua", "node-opcua-fronts", "async-opcua")
+IMPLEMENTATIONS = DEFAULT_IMPLEMENTATIONS + ("milo", "s2opc", "gopcua", "node-opcua-fronts", "async-opcua", "node-opcua-fronts-2")
 
 OPTIONS = {
     "implementation": ConfigOption(
