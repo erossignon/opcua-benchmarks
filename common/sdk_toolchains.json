@@ -82,5 +82,10 @@
         "sha256": "cd308a3f57f13515f493126f0a9d46b633781e6cf774e1489c3f366f4a815536"
       }
     }
+  },
+  "node-opcua-fronts-2": {
+    "sdk": "node-opcua FrontThreadEngine, the package of common/node/toolchain.json",
+    "runtime": "node, as common/node/toolchain.json",
+    "fronts": 2
   }
 }
