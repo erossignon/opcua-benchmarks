@@ -23,7 +23,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ALL_SERVERS = (
-    "open62541", "o6-python", "asyncua", "ua-dotnet", "node-opcua", "node-opcua-fronts", "node-opcua-fronts-2", "milo", "s2opc", "gopcua"
+    "open62541", "o6-python", "asyncua", "ua-dotnet", "node-opcua", "node-opcua-fronts", "node-opcua-fronts-2",
+    "milo", "s2opc", "gopcua", "async-opcua"
 )
 # Flavours of one SDK: same package, so same version as the SDK they run.
 FLAVOURS = {"node-opcua-fronts": "node-opcua", "node-opcua-fronts-2": "node-opcua"}
