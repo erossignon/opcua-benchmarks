@@ -45,3 +45,4 @@ results/
 /deps/rust-dist/
 /deps/async-opcua-src/
 target/
+!bench/ci_site/*.html
