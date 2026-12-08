@@ -24,7 +24,7 @@ MAX_ITEMS = 1_048_576
 
 SERVERS = ("open62541", "o6-python", "asyncua", "node-opcua", "ua-dotnet", "milo", "gopcua", "s2opc")
 # node-opcua through FrontThreadEngine (common/node-fronts): opt-in, application-update counters.
-FRONTS = ("node-opcua-fronts",)
+FRONTS = ("node-opcua-fronts", "node-opcua-fronts-2")
 
 
 def bounded(minimum, maximum):
@@ -50,7 +50,7 @@ OPTIONS = {
         list(SERVERS),
         varying(one_of(*SERVERS, *FRONTS, "async-opcua")),
         "Server SDKs; every case uses the same native setup/client worker. "
-        "node-opcua-fronts and async-opcua are opt-in.",
+        "node-opcua-fronts, node-opcua-fronts-2 and async-opcua are opt-in.",
     ),
     **strategy.OPTIONS,
     "items_start": ConfigOption(
