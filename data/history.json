@@ -24426,5 +24426,5910 @@
     "report": null
    }
   }
+ },
+ {
+  "id": "2026-12-09-48293160493",
+  "date": "2026-12-09T11:55:31Z",
+  "profile": "standard",
+  "trigger": "workflow_dispatch",
+  "ref": "sterfive",
+  "commit": "edb1bfc3b21244226bf148fcd505ef9346026e15",
+  "url": "https://github.com/erossignon/opcua-benchmarks/actions/runs/48293160493",
+  "runner": {
+   "label": "bench-minipc",
+   "cpu": "Intel(R) Celeron(R) J4125 CPU @ 2.00GHz",
+   "cores": 4,
+   "memory_gb": 3.7
+  },
+  "versions": {
+   "node-opcua": "2.191.0",
+   "asyncua": "2.2.0",
+   "o6-python": "3.1.1",
+   "milo": "1.2.0-RC4",
+   "gopcua": "v0.9.4",
+   "s2opc": "1.7.3",
+   "open62541": "dd3e585221f8",
+   "ua-dotnet": "2.0.1",
+   "node-opcua-fronts": "2.191.0",
+   "node-opcua-fronts-2": "2.191.0"
+  },
+  "failures": 8,
+  "metrics": [
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "async-opcua",
+    "value": 83653.5,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "asyncua",
+    "value": 4795.5,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "gopcua",
+    "value": 12184.0,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "milo",
+    "value": 65369.5,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "node-opcua",
+    "value": 27291.0,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "node-opcua-fronts",
+    "value": 42539.0,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "node-opcua-fronts-2",
+    "value": 77639.0,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "o6-python",
+    "value": 29977.0,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "open62541",
+    "value": 59417.5,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "s2opc",
+    "value": 33243.0,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_capacity",
+    "case": "scalar Read capacity",
+    "server": "ua-dotnet",
+    "value": 30758.5,
+    "unit": "requests/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "async-opcua",
+    "value": 80157.781,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "asyncua",
+    "value": 4669.112,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "gopcua",
+    "value": 12127.826,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "milo",
+    "value": 58619.024,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "node-opcua",
+    "value": 24661.946,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "node-opcua-fronts",
+    "value": 39115.573,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "node-opcua-fronts-2",
+    "value": 39640.014,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "o6-python",
+    "value": 25534.74,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "open62541",
+    "value": 53332.002,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "s2opc",
+    "value": 27337.714,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "server_limits",
+    "case": "peak before failure",
+    "server": "ua-dotnet",
+    "value": 24304.407,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "async-opcua",
+    "value": 22528.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "asyncua",
+    "value": 1152.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "gopcua",
+    "value": 7168.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "milo",
+    "value": 18432.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "node-opcua",
+    "value": 10240.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "node-opcua-fronts",
+    "value": 9728.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "node-opcua-fronts-2",
+    "value": 8704.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "o6-python",
+    "value": 3072.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "open62541",
+    "value": 45056.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "s2opc",
+    "value": 896.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "subscription",
+    "case": "server sampling 100 ms, publishing 1000 ms",
+    "server": "ua-dotnet",
+    "value": 22528.0,
+    "unit": "monitored items",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 7942.384,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2674.227,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 3980.671,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "milo",
+    "value": 17907.902,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 6922.363,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 8835.057,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 8979.598,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 17258.317,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 18095.628,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 12022.708,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 11542.893,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "async-opcua",
+    "value": 9280.116,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "asyncua",
+    "value": 3951.925,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "gopcua",
+    "value": 5381.08,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "milo",
+    "value": 25856.453,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "node-opcua",
+    "value": 12786.432,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "node-opcua-fronts",
+    "value": 18863.016,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 18091.954,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "o6-python",
+    "value": 23436.614,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "open62541",
+    "value": 44722.018,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "s2opc",
+    "value": 12514.209,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 1c None",
+    "server": "ua-dotnet",
+    "value": 19256.473,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 16309.13,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2682.081,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 3914.82,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "milo",
+    "value": 32534.956,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 7151.635,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 10186.802,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 10351.487,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 17298.003,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 18030.99,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 11906.718,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 14513.503,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "async-opcua",
+    "value": 19370.139,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "asyncua",
+    "value": 3987.867,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "gopcua",
+    "value": 5480.804,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "milo",
+    "value": 45553.321,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "node-opcua",
+    "value": 15460.294,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "node-opcua-fronts",
+    "value": 19494.364,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 26158.251,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "o6-python",
+    "value": 23582.25,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "open62541",
+    "value": 44394.402,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "s2opc",
+    "value": 19598.592,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async array:1000 3c None",
+    "server": "ua-dotnet",
+    "value": 18187.509,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 9179.629,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 389.977,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 2039.273,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "milo",
+    "value": 6290.075,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 3013.787,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 5410.725,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 5206.577,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 3786.054,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 10315.037,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 9618.43,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 4212.154,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "async-opcua",
+    "value": 10517.095,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "asyncua",
+    "value": 410.971,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "gopcua",
+    "value": 2250.374,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "milo",
+    "value": 5581.269,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "node-opcua",
+    "value": 3860.803,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "node-opcua-fronts",
+    "value": 8174.728,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 8006.769,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "o6-python",
+    "value": 4126.602,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "open62541",
+    "value": 15035.024,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "s2opc",
+    "value": 10478.844,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 1c None",
+    "server": "ua-dotnet",
+    "value": 4547.976,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 12980.773,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 389.351,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 2412.706,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "milo",
+    "value": 8472.967,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 2997.561,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 5398.042,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 7274.82,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 3778.098,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 10246.114,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 9894.17,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 4377.636,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "async-opcua",
+    "value": 14856.196,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "asyncua",
+    "value": 410.961,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "gopcua",
+    "value": 2616.03,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "milo",
+    "value": 8663.277,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "node-opcua",
+    "value": 3830.582,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "node-opcua-fronts",
+    "value": 8192.2,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 11804.568,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "o6-python",
+    "value": 4084.024,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "open62541",
+    "value": 15019.616,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "s2opc",
+    "value": 10466.158,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:100 3c None",
+    "server": "ua-dotnet",
+    "value": 4797.229,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 1460.324,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 42.484,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 258.54,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "milo",
+    "value": 1687.547,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 391.57,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 854.883,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 855.547,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 465.418,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 1795.377,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 1244.862,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 564.937,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "async-opcua",
+    "value": 1731.365,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "asyncua",
+    "value": 42.963,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "gopcua",
+    "value": 280.922,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "milo",
+    "value": 1433.989,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "node-opcua",
+    "value": 448.367,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "node-opcua-fronts",
+    "value": 1022.873,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 1014.026,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "o6-python",
+    "value": 497.087,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "open62541",
+    "value": 2247.116,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "s2opc",
+    "value": 1240.306,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 1c None",
+    "server": "ua-dotnet",
+    "value": 587.9,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 1578.058,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 316.262,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c Basic256Sha256",
+    "server": "milo",
+    "value": 1762.6,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 398.567,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 846.02,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 1178.821,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 456.619,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 1771.722,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 1241.661,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 559.662,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c None",
+    "server": "async-opcua",
+    "value": 1772.683,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c None",
+    "server": "gopcua",
+    "value": 335.562,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c None",
+    "server": "milo",
+    "value": 1836.102,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c None",
+    "server": "node-opcua",
+    "value": 444.242,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c None",
+    "server": "node-opcua-fronts",
+    "value": 1000.016,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 998.377,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c None",
+    "server": "o6-python",
+    "value": 488.443,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c None",
+    "server": "open62541",
+    "value": 2215.159,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c None",
+    "server": "s2opc",
+    "value": 1238.284,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async batch:1000 3c None",
+    "server": "ua-dotnet",
+    "value": 576.611,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 20605.959,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 3187.708,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 8113.141,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "milo",
+    "value": 22176.802,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 12221.907,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 15003.955,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 15758.122,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 23766.229,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 25542.286,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 23149.669,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 12100.505,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "async-opcua",
+    "value": 26924.523,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "asyncua",
+    "value": 4844.628,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "gopcua",
+    "value": 9383.118,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "milo",
+    "value": 24502.568,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "node-opcua",
+    "value": 19379.788,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "node-opcua-fronts",
+    "value": 37996.547,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 35830.212,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "o6-python",
+    "value": 26186.287,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "open62541",
+    "value": 52543.649,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "s2opc",
+    "value": 17154.236,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 1c None",
+    "server": "ua-dotnet",
+    "value": 19233.792,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 35154.287,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 3172.558,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 10324.063,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "milo",
+    "value": 39107.371,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 12748.097,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 17112.711,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 21731.404,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 23852.503,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 24814.049,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 27038.935,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 21223.692,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "async-opcua",
+    "value": 63076.923,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "asyncua",
+    "value": 4810.737,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "gopcua",
+    "value": 11736.368,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "milo",
+    "value": 42292.574,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "node-opcua",
+    "value": 25004.881,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "node-opcua-fronts",
+    "value": 40708.716,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 48918.152,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "o6-python",
+    "value": 26720.893,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "open62541",
+    "value": 51525.564,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "s2opc",
+    "value": 22521.488,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read async scalar 3c None",
+    "server": "ua-dotnet",
+    "value": 24849.245,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 2552.408,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2119.357,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 2341.039,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "milo",
+    "value": 3644.861,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 3748.177,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 3945.581,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 3211.387,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 6020.321,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 4478.822,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 1490.093,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 5091.693,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "async-opcua",
+    "value": 3883.743,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "asyncua",
+    "value": 3124.228,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "gopcua",
+    "value": 3545.971,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "milo",
+    "value": 6714.486,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "node-opcua",
+    "value": 5489.397,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "node-opcua-fronts",
+    "value": 6805.43,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 7780.905,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "o6-python",
+    "value": 10751.739,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "open62541",
+    "value": 9909.836,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "s2opc",
+    "value": 3833.207,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 1c None",
+    "server": "ua-dotnet",
+    "value": 8362.3,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 14687.918,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2431.489,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 4020.496,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "milo",
+    "value": 14321.838,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 4715.121,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 5474.689,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 5937.406,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 12470.787,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 15147.898,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 8853.613,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 12214.822,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "async-opcua",
+    "value": 17641.903,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "asyncua",
+    "value": 3550.668,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "gopcua",
+    "value": 5393.445,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "milo",
+    "value": 18153.868,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "node-opcua",
+    "value": 7709.98,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "node-opcua-fronts",
+    "value": 9484.232,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 11083.721,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "o6-python",
+    "value": 16064.235,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "open62541",
+    "value": 33668.033,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "s2opc",
+    "value": 15780.719,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync array:1000 3c None",
+    "server": "ua-dotnet",
+    "value": 18395.192,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 2368.288,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 378.245,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 964.384,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "milo",
+    "value": 2294.295,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 1982.432,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 2935.513,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 2894.46,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 2839.28,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 3265.137,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 1761.184,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 1722.887,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "async-opcua",
+    "value": 2285.568,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "asyncua",
+    "value": 403.59,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "gopcua",
+    "value": 1283.351,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "milo",
+    "value": 2086.002,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "node-opcua",
+    "value": 2612.863,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "node-opcua-fronts",
+    "value": 4237.105,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 4196.344,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "o6-python",
+    "value": 3330.145,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "open62541",
+    "value": 6695.594,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "s2opc",
+    "value": 2845.138,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 1c None",
+    "server": "ua-dotnet",
+    "value": 1997.926,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 11443.026,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 386.587,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 2544.765,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "milo",
+    "value": 5767.753,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 2501.516,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 4011.328,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 4005.909,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 3504.873,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 9909.794,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 6638.652,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 3727.977,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "async-opcua",
+    "value": 12891.115,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "asyncua",
+    "value": 408.451,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "gopcua",
+    "value": 2787.419,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "milo",
+    "value": 5646.761,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "node-opcua",
+    "value": 3151.271,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "node-opcua-fronts",
+    "value": 5544.458,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 7542.32,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "o6-python",
+    "value": 3760.381,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "open62541",
+    "value": 13723.084,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "s2opc",
+    "value": 9773.81,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:100 3c None",
+    "server": "ua-dotnet",
+    "value": 4186.78,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 371.855,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 42.361,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 104.166,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "milo",
+    "value": 450.276,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 343.854,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 650.492,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 631.693,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 416.716,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 1094.646,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 372.346,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 236.909,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "async-opcua",
+    "value": 398.648,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "asyncua",
+    "value": 42.86,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "gopcua",
+    "value": 157.388,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "milo",
+    "value": 700.946,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "node-opcua",
+    "value": 401.301,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "node-opcua-fronts",
+    "value": 817.97,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 799.259,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "o6-python",
+    "value": 464.401,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "open62541",
+    "value": 1722.66,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "s2opc",
+    "value": 883.1,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 1c None",
+    "server": "ua-dotnet",
+    "value": 259.031,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 1706.03,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 321.92,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c Basic256Sha256",
+    "server": "milo",
+    "value": 1624.072,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 389.67,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 810.183,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 1095.394,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 452.968,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 1770.252,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 1243.048,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 519.259,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c None",
+    "server": "async-opcua",
+    "value": 1981.646,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c None",
+    "server": "gopcua",
+    "value": 344.83,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c None",
+    "server": "milo",
+    "value": 1805.882,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c None",
+    "server": "node-opcua",
+    "value": 442.11,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c None",
+    "server": "node-opcua-fronts",
+    "value": 966.377,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 1377.566,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c None",
+    "server": "o6-python",
+    "value": 490.401,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c None",
+    "server": "open62541",
+    "value": 2224.44,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c None",
+    "server": "s2opc",
+    "value": 1249.806,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync batch:1000 3c None",
+    "server": "ua-dotnet",
+    "value": 551.798,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 3749.526,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2478.345,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 4528.966,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "milo",
+    "value": 3662.916,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 4190.806,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 4997.84,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 4837.375,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 6491.637,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 6267.481,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 2904.243,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 2817.443,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "async-opcua",
+    "value": 5831.174,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "asyncua",
+    "value": 3625.347,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "gopcua",
+    "value": 5813.954,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "milo",
+    "value": 3695.025,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "node-opcua",
+    "value": 6268.183,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "node-opcua-fronts",
+    "value": 8059.852,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 7976.967,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "o6-python",
+    "value": 11416.102,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "open62541",
+    "value": 11311.303,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "s2opc",
+    "value": 4456.088,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 1c None",
+    "server": "ua-dotnet",
+    "value": 3857.905,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 24098.541,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2839.537,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 8828.626,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "milo",
+    "value": 17124.72,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 7110.468,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 7921.628,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 9742.505,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 15374.871,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 21022.208,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 13393.275,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 13435.758,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "async-opcua",
+    "value": 32727.298,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "asyncua",
+    "value": 4163.315,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "gopcua",
+    "value": 10368.437,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "milo",
+    "value": 19282.125,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "node-opcua",
+    "value": 10173.343,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "node-opcua-fronts",
+    "value": 12045.599,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 12533.901,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "o6-python",
+    "value": 17272.809,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "open62541",
+    "value": 37469.24,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "s2opc",
+    "value": 16810.557,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "read sync scalar 3c None",
+    "server": "ua-dotnet",
+    "value": 19255.233,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 8109.618,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2479.839,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 4437.191,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "milo",
+    "value": 18253.852,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 8602.845,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 8531.823,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 8379.07,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 18318.091,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 19727.107,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 9756.057,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 13310.128,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "async-opcua",
+    "value": 9874.552,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "asyncua",
+    "value": 3567.771,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "gopcua",
+    "value": 5985.431,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "milo",
+    "value": 30531.477,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "node-opcua",
+    "value": 17018.857,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "node-opcua-fronts",
+    "value": 22630.142,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 18167.481,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "o6-python",
+    "value": 22621.756,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "open62541",
+    "value": 46180.637,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "s2opc",
+    "value": 13357.191,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 1c None",
+    "server": "ua-dotnet",
+    "value": 18752.915,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 11513.118,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2492.234,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 5585.745,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "milo",
+    "value": 25477.568,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 7126.36,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 8032.428,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 10100.548,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 18342.124,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 19056.349,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 11231.629,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 12307.864,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "async-opcua",
+    "value": 12078.934,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "asyncua",
+    "value": 3547.969,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "gopcua",
+    "value": 7454.263,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "milo",
+    "value": 35080.491,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "node-opcua",
+    "value": 12240.613,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "node-opcua-fronts",
+    "value": 18401.803,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 17052.661,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "o6-python",
+    "value": 23099.346,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "open62541",
+    "value": 44093.974,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "s2opc",
+    "value": 13815.486,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async array:1000 3c None",
+    "server": "ua-dotnet",
+    "value": 18212.497,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 7927.926,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 290.718,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 2046.619,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "milo",
+    "value": 6553.686,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 1216.406,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 5197.485,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 5394.297,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 2385.991,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 8860.235,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 2350.832,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 4190.663,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "async-opcua",
+    "value": 9132.077,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "asyncua",
+    "value": 304.676,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "gopcua",
+    "value": 2233.796,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "milo",
+    "value": 6425.527,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "node-opcua",
+    "value": 1482.63,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "node-opcua-fronts",
+    "value": 7418.721,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 7152.75,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "o6-python",
+    "value": 2539.041,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "open62541",
+    "value": 11679.075,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "s2opc",
+    "value": 2332.363,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 1c None",
+    "server": "ua-dotnet",
+    "value": 4334.357,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 7126.513,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 287.756,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 2362.727,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "milo",
+    "value": 6341.33,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 1213.973,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 5237.904,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 7680.9,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 2366.361,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 8862.055,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 2312.986,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 4137.795,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "async-opcua",
+    "value": 7402.046,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "asyncua",
+    "value": 304.121,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "gopcua",
+    "value": 2565.592,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "milo",
+    "value": 6384.577,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "node-opcua",
+    "value": 1479.954,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "node-opcua-fronts",
+    "value": 7497.898,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 7449.268,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "o6-python",
+    "value": 2505.126,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "open62541",
+    "value": 11601.491,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "s2opc",
+    "value": 2263.274,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:100 3c None",
+    "server": "ua-dotnet",
+    "value": 4432.15,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 974.472,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 28.979,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 258.893,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "milo",
+    "value": 1522.5,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 136.487,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 828.35,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 808.528,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 269.046,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 1371.134,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 217.128,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 566.931,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "async-opcua",
+    "value": 1017.946,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "asyncua",
+    "value": 29.495,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "gopcua",
+    "value": 281.828,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "milo",
+    "value": 1606.248,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "node-opcua",
+    "value": 157.166,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "node-opcua-fronts",
+    "value": 966.999,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 955.598,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "o6-python",
+    "value": 282.593,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "open62541",
+    "value": 1551.294,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "s2opc",
+    "value": 217.889,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 1c None",
+    "server": "ua-dotnet",
+    "value": 574.022,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 814.659,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 309.936,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c Basic256Sha256",
+    "server": "milo",
+    "value": 1495.84,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 137.24,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 821.969,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 1133.117,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 265.406,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 1357.969,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 215.527,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 529.007,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c None",
+    "server": "async-opcua",
+    "value": 917.489,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c None",
+    "server": "gopcua",
+    "value": 329.523,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c None",
+    "server": "milo",
+    "value": 1526.458,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c None",
+    "server": "node-opcua",
+    "value": 152.984,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c None",
+    "server": "node-opcua-fronts",
+    "value": 966.523,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 1354.797,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c None",
+    "server": "o6-python",
+    "value": 277.704,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c None",
+    "server": "open62541",
+    "value": 1539.623,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c None",
+    "server": "s2opc",
+    "value": 217.509,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async batch:1000 3c None",
+    "server": "ua-dotnet",
+    "value": 535.241,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 20752.517,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 3085.954,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 8142.919,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "milo",
+    "value": 26450.987,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 10640.793,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 14133.054,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 14014.692,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 22344.144,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 24858.811,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 21581.885,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 14336.197,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "async-opcua",
+    "value": 28140.448,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "asyncua",
+    "value": 4655.314,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "gopcua",
+    "value": 9341.837,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "milo",
+    "value": 47448.13,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "node-opcua",
+    "value": 19794.986,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "node-opcua-fronts",
+    "value": 28299.245,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 28040.137,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "o6-python",
+    "value": 24747.021,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "open62541",
+    "value": 50334.389,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "s2opc",
+    "value": 16353.194,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 1c None",
+    "server": "ua-dotnet",
+    "value": 20566.964,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 41968.94,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 3079.639,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 10438.178,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "milo",
+    "value": 40019.361,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 11217.936,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 14310.214,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 20118.723,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 22325.289,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 24297.234,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 22947.922,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 19735.595,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "async-opcua",
+    "value": 63881.327,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "asyncua",
+    "value": 4653.94,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "gopcua",
+    "value": 11755.423,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "milo",
+    "value": 50123.674,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "node-opcua",
+    "value": 20506.399,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "node-opcua-fronts",
+    "value": 30599.932,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 30748.434,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "o6-python",
+    "value": 24809.693,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "open62541",
+    "value": 49583.345,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "s2opc",
+    "value": 18953.484,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write async scalar 3c None",
+    "server": "ua-dotnet",
+    "value": 26754.996,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 1949.527,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2023.383,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 2454.391,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "milo",
+    "value": 3077.592,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 3133.133,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 4167.058,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 4095.036,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 5323.214,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 5989.954,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 1580.569,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 4957.255,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "async-opcua",
+    "value": 2789.894,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "asyncua",
+    "value": 2975.282,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "gopcua",
+    "value": 3849.916,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "milo",
+    "value": 4729.768,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "node-opcua",
+    "value": 4852.618,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "node-opcua-fronts",
+    "value": 6934.109,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 6490.814,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "o6-python",
+    "value": 10693.377,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "open62541",
+    "value": 11025.597,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "s2opc",
+    "value": 3888.262,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 1c None",
+    "server": "ua-dotnet",
+    "value": 8176.173,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 12649.43,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2344.636,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 5788.949,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "milo",
+    "value": 13769.028,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 4024.68,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 5276.754,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 6460.117,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 12779.271,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 16523.286,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 7447.373,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 12123.378,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "async-opcua",
+    "value": 14518.621,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "asyncua",
+    "value": 3334.226,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "gopcua",
+    "value": 7794.18,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "milo",
+    "value": 17695.04,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "node-opcua",
+    "value": 6785.134,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "node-opcua-fronts",
+    "value": 7445.264,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 10424.897,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "o6-python",
+    "value": 15712.208,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "open62541",
+    "value": 33948.79,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "s2opc",
+    "value": 10072.489,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync array:1000 3c None",
+    "server": "ua-dotnet",
+    "value": 17711.026,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 1561.467,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 283.184,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 909.84,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "milo",
+    "value": 1347.026,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 1059.148,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 3036.55,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 2952.634,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 1996.258,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 4419.598,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 1476.038,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 1874.665,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "async-opcua",
+    "value": 1978.768,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "asyncua",
+    "value": 299.168,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "gopcua",
+    "value": 1274.561,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "milo",
+    "value": 2140.919,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "node-opcua",
+    "value": 1229.371,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "node-opcua-fronts",
+    "value": 4179.44,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 4147.196,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "o6-python",
+    "value": 2226.213,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "open62541",
+    "value": 7455.413,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "s2opc",
+    "value": 1651.309,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 1c None",
+    "server": "ua-dotnet",
+    "value": 2183.458,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 9550.691,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 285.151,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 2516.648,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "milo",
+    "value": 4725.015,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 1107.214,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 3738.474,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 4913.592,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 2245.264,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 8374.514,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 2156.318,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 3965.92,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "async-opcua",
+    "value": 10908.238,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "asyncua",
+    "value": 302.105,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "gopcua",
+    "value": 2714.097,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "milo",
+    "value": 5273.183,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "node-opcua",
+    "value": 1287.17,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "node-opcua-fronts",
+    "value": 4943.56,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 6854.161,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "o6-python",
+    "value": 2391.652,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "open62541",
+    "value": 10718.974,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "s2opc",
+    "value": 2133.515,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:100 3c None",
+    "server": "ua-dotnet",
+    "value": 4312.409,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 358.642,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 28.928,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 140.37,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "milo",
+    "value": 312.525,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 143.084,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 681.971,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 661.694,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 258.825,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 1117.594,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 201.268,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 255.487,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "async-opcua",
+    "value": 417.581,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "asyncua",
+    "value": 29.47,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "gopcua",
+    "value": 159.312,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "milo",
+    "value": 652.902,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "node-opcua",
+    "value": 151.392,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "node-opcua-fronts",
+    "value": 824.785,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 749.764,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "o6-python",
+    "value": 276.721,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "open62541",
+    "value": 1375.331,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "s2opc",
+    "value": 214.629,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 1c None",
+    "server": "ua-dotnet",
+    "value": 294.962,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 1108.241,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 317.148,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c Basic256Sha256",
+    "server": "milo",
+    "value": 1404.744,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 133.168,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 797.686,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 1077.699,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 264.234,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 1368.77,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 218.643,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 545.433,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c None",
+    "server": "async-opcua",
+    "value": 1229.409,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c None",
+    "server": "gopcua",
+    "value": 339.04,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c None",
+    "server": "milo",
+    "value": 1514.679,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c None",
+    "server": "node-opcua",
+    "value": 151.308,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c None",
+    "server": "node-opcua-fronts",
+    "value": 923.445,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 875.937,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c None",
+    "server": "o6-python",
+    "value": 277.635,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c None",
+    "server": "open62541",
+    "value": 1523.928,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c None",
+    "server": "s2opc",
+    "value": 222.044,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync batch:1000 3c None",
+    "server": "ua-dotnet",
+    "value": 560.182,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 3298.586,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2418.504,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "gopcua",
+    "value": 4435.683,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "milo",
+    "value": 5154.424,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 4002.285,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 5052.008,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 4926.542,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "o6-python",
+    "value": 5002.115,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "open62541",
+    "value": 5336.529,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "s2opc",
+    "value": 2604.184,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 5931.792,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "async-opcua",
+    "value": 5160.616,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "asyncua",
+    "value": 3530.42,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "gopcua",
+    "value": 5877.147,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "milo",
+    "value": 7385.254,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "node-opcua",
+    "value": 5745.948,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "node-opcua-fronts",
+    "value": 7638.576,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "node-opcua-fronts-2",
+    "value": 7770.658,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "o6-python",
+    "value": 11068.715,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "open62541",
+    "value": 11246.582,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "s2opc",
+    "value": 3493.504,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 1c None",
+    "server": "ua-dotnet",
+    "value": 8076.146,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "async-opcua",
+    "value": 23144.975,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "asyncua",
+    "value": 2772.222,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "gopcua",
+    "value": 8811.806,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "milo",
+    "value": 17083.016,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "node-opcua",
+    "value": 5634.946,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "node-opcua-fronts",
+    "value": 6835.624,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "node-opcua-fronts-2",
+    "value": 6731.174,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "o6-python",
+    "value": 14505.555,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "open62541",
+    "value": 20056.629,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "s2opc",
+    "value": 11479.091,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c Basic256Sha256",
+    "server": "ua-dotnet",
+    "value": 13238.503,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "async-opcua",
+    "value": 32804.108,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "asyncua",
+    "value": 4066.516,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "gopcua",
+    "value": 10353.539,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "milo",
+    "value": 19813.734,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "node-opcua",
+    "value": 7847.743,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "node-opcua-fronts",
+    "value": 10091.72,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "node-opcua-fronts-2",
+    "value": 13198.926,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "o6-python",
+    "value": 16691.628,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "open62541",
+    "value": 36462.575,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "s2opc",
+    "value": 13636.51,
+    "unit": "calls/s",
+    "higher_is_better": true
+   },
+   {
+    "suite": "throughput",
+    "case": "write sync scalar 3c None",
+    "server": "ua-dotnet",
+    "value": 18631.631,
+    "unit": "calls/s",
+    "higher_is_better": true
+   }
+  ],
+  "report": "runs/2026-12-09-48293160493/index.html",
+  "suites": {
+   "server_capacity": {
+    "runner": {
+     "label": "bench-minipc",
+     "cpu": "Intel(R) Celeron(R) J4125 CPU @ 2.00GHz",
+     "cores": 4,
+     "memory_gb": 3.7
+    },
+    "failures": 0,
+    "report": "server_capacity/server_capacity.html"
+   },
+   "server_limits": {
+    "runner": {
+     "label": "bench-minipc",
+     "cpu": "Intel(R) Celeron(R) J4125 CPU @ 2.00GHz",
+     "cores": 4,
+     "memory_gb": 3.7
+    },
+    "failures": 0,
+    "report": "server_limits/server_limits.html"
+   },
+   "subscription": {
+    "runner": {
+     "label": "bench-minipc",
+     "cpu": "Intel(R) Celeron(R) J4125 CPU @ 2.00GHz",
+     "cores": 4,
+     "memory_gb": 3.7
+    },
+    "failures": 0,
+    "report": "subscription/subscription.html"
+   },
+   "throughput": {
+    "runner": {
+     "label": "bench-minipc",
+     "cpu": "Intel(R) Celeron(R) J4125 CPU @ 2.00GHz",
+     "cores": 4,
+     "memory_gb": 3.7
+    },
+    "failures": 8,
+    "report": "throughput/throughput.html"
+   }
+  }
  }
 ]

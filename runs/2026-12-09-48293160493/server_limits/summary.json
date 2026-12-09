@@ -1,0 +1,119 @@
+{
+ "id": "2026-12-09-48293160493",
+ "date": "2026-12-09T20:27:25Z",
+ "profile": "standard",
+ "trigger": "workflow_dispatch",
+ "ref": "sterfive",
+ "commit": "edb1bfc3b21244226bf148fcd505ef9346026e15",
+ "url": "https://github.com/erossignon/opcua-benchmarks/actions/runs/48293160493",
+ "runner": {
+  "label": "bench-minipc",
+  "cpu": "Intel(R) Celeron(R) J4125 CPU @ 2.00GHz",
+  "cores": 4,
+  "memory_gb": 3.7
+ },
+ "versions": {
+  "node-opcua": "2.191.0",
+  "asyncua": "2.2.0",
+  "o6-python": "3.1.1",
+  "milo": "1.2.0-RC4",
+  "gopcua": "v0.9.4",
+  "s2opc": "1.7.3",
+  "open62541": "dd3e585221f8",
+  "ua-dotnet": "2.0.1",
+  "node-opcua-fronts": "2.191.0",
+  "node-opcua-fronts-2": "2.191.0"
+ },
+ "failures": 0,
+ "metrics": [
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "async-opcua",
+   "value": 80157.781,
+   "unit": "calls/s",
+   "higher_is_better": true
+  },
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "asyncua",
+   "value": 4669.112,
+   "unit": "calls/s",
+   "higher_is_better": true
+  },
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "gopcua",
+   "value": 12127.826,
+   "unit": "calls/s",
+   "higher_is_better": true
+  },
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "milo",
+   "value": 58619.024,
+   "unit": "calls/s",
+   "higher_is_better": true
+  },
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "node-opcua",
+   "value": 24661.946,
+   "unit": "calls/s",
+   "higher_is_better": true
+  },
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "node-opcua-fronts",
+   "value": 39115.573,
+   "unit": "calls/s",
+   "higher_is_better": true
+  },
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "node-opcua-fronts-2",
+   "value": 39640.014,
+   "unit": "calls/s",
+   "higher_is_better": true
+  },
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "o6-python",
+   "value": 25534.74,
+   "unit": "calls/s",
+   "higher_is_better": true
+  },
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "open62541",
+   "value": 53332.002,
+   "unit": "calls/s",
+   "higher_is_better": true
+  },
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "s2opc",
+   "value": 27337.714,
+   "unit": "calls/s",
+   "higher_is_better": true
+  },
+  {
+   "suite": "server_limits",
+   "case": "peak before failure",
+   "server": "ua-dotnet",
+   "value": 24304.407,
+   "unit": "calls/s",
+   "higher_is_better": true
+  }
+ ],
+ "report": ""
+}
