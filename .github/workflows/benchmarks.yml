@@ -97,6 +97,11 @@ jobs:
           # between runs; the build's preflight rebuilds whatever a pin change made stale.
           clean: ${{ runner.environment == 'github-hosted' }}
 
+      # Before any step that can fail: a leftover bench.db would be reported as this
+      # run's result, because "Build report and summary" runs even on failure.
+      - name: Clear the previous results
+        run: rm -rf "$OUT"  # a self-hosted machine keeps the previous run's results
+
       # A self-hosted machine brings its own Python 3.11+ and build tools (docs/self-hosted-runner.md).
       - uses: actions/setup-python@v5
         if: runner.environment == 'github-hosted'
@@ -117,15 +122,18 @@ jobs:
 
       - name: Run ${{ matrix.suite }}
         run: |
-          rm -rf "$OUT"  # a self-hosted machine keeps the previous run's results
           servers=${BENCH_SERVERS:-}
           .venv/bin/python -m bench.ci run "$OUT/bench.db" --profile "$PROFILE" --suite "${{ matrix.suite }}" ${servers:+--servers "$servers"}
 
       - name: Build report and summary
         if: always() && hashFiles(format('{0}/bench.db', env.OUT)) != ''
         run: |
-          # Exit code 2 means the report rendered partially (an SDK failed): still publish it.
-          .venv/bin/python -m bench.show "$OUT/bench.db" --cdn --export "$OUT/site" || [ $? -eq 2 ]
+          # Exit code 2 means the report rendered partially (an SDK failed): still
+          # publish it, but only when it did write a page.
+          .venv/bin/python -m bench.show "$OUT/bench.db" --cdn --export "$OUT/site" || {
+            status=$?
+            if [ "$status" -ne 2 ] || [ ! -f "$OUT/site/index.html" ]; then exit "$status"; fi
+          }
           .venv/bin/python -m bench.ci summary "$OUT/bench.db" --profile "$PROFILE" --out "$OUT/site/summary.json"
 
       - uses: actions/upload-artifact@v4
