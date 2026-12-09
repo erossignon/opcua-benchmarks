@@ -55,10 +55,16 @@ class Sdk:
     # space than it uses (the JVM and the Go runtime): RLIMIT_AS would kill it
     # at startup, so its memory share is passed as a heap limit instead.
     managed_heap: bool
+    # Whether other SDKs share this source tree: the flavours of one SDK do.
+    # They differ in their pins, so each one needs a build of its own. One
+    # shared directory holds one provenance.json, and the flavour built first
+    # then reads the pins of the flavour built last and looks stale for good.
+    shared_source: bool = False
 
     @property
     def output(self) -> Path:
-        return self.source / "build"
+        build = self.source / "build"
+        return build / self.name if self.shared_source else build
 
 
 SDKS: dict[str, Sdk] = {
@@ -70,9 +76,21 @@ SDKS: dict[str, Sdk] = {
         Sdk("async-opcua", "async-opcua (Rust)", ROOT / "common/async-opcua", False),
         # The stock node-opcua package served by FrontThreadEngine: one front thread per CPU
         # of the server's share but one, left to the engine (common/node-fronts/server.mjs).
-        Sdk("node-opcua-fronts", "node-opcua fronts (Node.js, CPU-1 threads)", ROOT / "common/node-fronts", True),
+        Sdk(
+            "node-opcua-fronts",
+            "node-opcua fronts (Node.js, CPU-1 threads)",
+            ROOT / "common/node-fronts",
+            True,
+            shared_source=True,
+        ),
         # The same with exactly 2 fronts, whatever the share: compares the front count.
-        Sdk("node-opcua-fronts-2", "node-opcua fronts (Node.js, 2 threads)", ROOT / "common/node-fronts", True),
+        Sdk(
+            "node-opcua-fronts-2",
+            "node-opcua fronts (Node.js, 2 threads)",
+            ROOT / "common/node-fronts",
+            True,
+            shared_source=True,
+        ),
     )
 }
 NAMES: tuple[str, ...] = tuple(SDKS)
