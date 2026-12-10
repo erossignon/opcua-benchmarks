@@ -67,9 +67,22 @@ rung keeps its single measurement and its current value, so the four weeks of
 history stay comparable; only the rungs that were coin flips change. The cost
 is about two minutes per repeat, for one rung per case.
 
-## Unrelated caveat: the 2026-12-09 break
+## Unrelated caveat: the 2026-12-09 break has a cause
 
 Run 48293160493 (2026-12-09) reports large shifts for implementations that had
-been stable for weeks: open62541 40960 to 45056, asyncua 544 to 1152, ua-dotnet
-448 to 22528. It also measures 11 implementations against 7. Something in the
-method changed there. Do not compare subscription figures across that date.
+been stable for seven weeks: open62541 40960 to 45056, asyncua 544 to 1152,
+node-opcua 8704 to 10240, ua-dotnet 448 to 22528.
+
+Two commits in that range explain it, and both are deliberate:
+
+- `1eaaef4` ("Subscription suite: the server gets every CPU but the client's
+  core") changed the CPU affinity. Every observation now records it, and on the
+  4-core runner it reads `{"server": [0, 1, 2], "client": [3]}`. Giving the
+  server more cores raises the capacity of every server, which is what the
+  across-the-board shift shows.
+- `a0e3619` updated UA-.NETStandard to 2.0.1 and moved ua-dotnet to
+  `AsyncCustomNodeManager`. That accounts for its 50-fold change on its own.
+
+So the figures before and after that date measure different configurations.
+Compare within an era, not across this date. The trend lines are not corrupted;
+they have a documented break.
