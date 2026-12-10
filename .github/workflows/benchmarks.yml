@@ -88,8 +88,11 @@ jobs:
     # A suite cut off mid-search would therefore be reported and published as a complete
     # one, so a suite's budget must cover its longest honest run. subscription measures two
     # observers, each with its own capacity search: 241 minutes server-only for the eleven
-    # implementations, so about 480 for both. The others keep the tighter bound.
-    timeout-minutes: ${{ matrix.suite == 'subscription' && 600 || 350 }}
+    # implementations (run 48293160493), so about 480 for both. A marginal result is then
+    # confirmed by two more measurements of the accepted count, about 4 minutes for each of
+    # the 22 cases that need it, so about 570 in the worst case. The others keep the tighter
+    # bound.
+    timeout-minutes: ${{ matrix.suite == 'subscription' && 720 || 350 }}
     env:
       BENCH_SERVERS: ${{ inputs.servers }}
       RUNNER_LABEL: ${{ inputs.runner || vars.BENCH_RUNNER || 'ubuntu-24.04' }}

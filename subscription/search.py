@@ -14,10 +14,56 @@
 #
 #    Copyright 2026 (c) o6 Automation GmbH (Author: Daniel Opitz)
 
-"""A bounded search with one observation per count and no confirmation passes."""
+"""A bounded search with one observation per count, and a confirmation of a marginal result."""
 
 MIN_PROGRESS = 0.99
 LINEAR_STOP_PROGRESS = 0.5
+# A result at or above this fraction is unambiguous and keeps its single observation, so an
+# unambiguous capacity reports the same number as before confirmation existed. Below it the
+# verdict is close enough to MIN_PROGRESS to change between repeats of the same measurement:
+# plain node-opcua at 11264 items reported 0.9500 and 0.9980 in two runs three hours apart on
+# the same runner and the same code. See docs/capacity-noise.md.
+CONFIRM_BELOW = 0.999
+# Extra observations of the accepted count, so a confirmed capacity rests on three in all.
+CONFIRM_REPEATS = 2
+
+
+def needs_confirmation(result, known):
+    """True when the accepted count sits close enough to the bar that a repeat can change it."""
+    items = result.get("passing_items") or 0
+    if items < 1:
+        return False
+    fraction = known.get(items)
+    return fraction is not None and fraction < CONFIRM_BELOW
+
+
+def apply_confirmation(result, known, repeats, *, error=None):
+    """Fold repeat fractions of the accepted count into the result.
+
+    Every repeat must reach MIN_PROGRESS. When one does not, the count is not the capacity, and
+    the result falls back to the next lower count that passed. That lower count keeps its single
+    observation, so it is confirmed only in the weaker sense of having passed once.
+    """
+    items = result["passing_items"]
+    repeats = list(repeats)
+    confirmed = bool(repeats) and all(fraction >= MIN_PROGRESS for fraction in repeats)
+    confirmation = dict(
+        items=items,
+        repeats=repeats,
+        requested_repeats=CONFIRM_REPEATS,
+        confirmed=confirmed,
+        confirm_below=CONFIRM_BELOW,
+        first_fraction=known.get(items),
+    )
+    if error is not None:
+        confirmation.update(confirmed=False, error=str(error))
+    out = dict(result, confirmation=confirmation)
+    if confirmed or error is not None:
+        # An interrupted confirmation leaves the searched result alone and says so.
+        return out
+    lower = max((count for count, fraction in known.items() if fraction >= MIN_PROGRESS and count < items), default=0)
+    out.update(passing_items=lower, failing_items=items, at_least=False)
+    return out
 
 
 def capacity(start, maximum, probe, *, known=None):

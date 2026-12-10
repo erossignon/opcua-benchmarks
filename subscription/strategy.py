@@ -17,7 +17,7 @@
 """Counter-search policies, replaceable by an embedding checkout."""
 
 from common.options import ConfigOption, one_of, uniform
-from subscription.search import capacity, linear_capacity, MIN_PROGRESS
+from subscription.search import capacity, linear_capacity, CONFIRM_BELOW, CONFIRM_REPEATS, MIN_PROGRESS
 
 OPTIONS = {
     "search": ConfigOption(
@@ -52,6 +52,11 @@ def describe(settings):
         return (
             "Linear search starts at one item and doubles up to the configured maximum, including that maximum. "
             "It stops when worst-item progress is below 50%; exactly 50% continues. "
-            "The capacity pass threshold remains 99%, with no bracket refinement."
+            "The capacity pass threshold remains 99%, with no bracket refinement. "
+            f"A result below {CONFIRM_BELOW:.1%} is confirmed by {CONFIRM_REPEATS} more measurements."
         )
-    return "Adaptive search doubles or halves, then refines to a 10% bracket or one item."
+    return (
+        "Adaptive search doubles or halves, then refines to a 10% bracket or one item. "
+        f"A result below {CONFIRM_BELOW:.1%} worst-item progress is measured {CONFIRM_REPEATS} more times, "
+        "and every repeat must pass; otherwise the capacity falls back to the next lower passing count."
+    )

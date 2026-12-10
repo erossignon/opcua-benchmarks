@@ -26,7 +26,7 @@ from common.progress import Progress
 from subscription.options import OPTIONS, measurement_window
 from subscription.amend import amended_plan, saved_cases
 from subscription.run import fingerprint, measure, SetupTimeout, SETUP_TIMEOUT_SECONDS
-from subscription.search import MIN_PROGRESS
+from subscription.search import MIN_PROGRESS, CONFIRM_REPEATS, apply_confirmation, needs_confirmation
 from subscription import strategy
 
 SUITE = "subscription"
@@ -164,8 +164,41 @@ def cmd_sample(database, num_samples=1, amend=False, skip_failed=False):
                             # Setup timeouts are terminal for this configuration, also on amend.
                             raise SetupTimeout(items, failure["phase"])
                     result = strategy.search(uniform, probe, known)
+                    if needs_confirmation(result, known):
+                        # The accepted count is close to the bar, so measure it again. The repeats
+                        # are not written to the results table: that row holds the observation the
+                        # search used, and its key is the case, so a repeat would overwrite it.
+                        # They are kept in the capacity entry instead.
+                        items = result["passing_items"]
+                        repeats, failed = [], None
+                        for attempt in range(1, CONFIRM_REPEATS + 1):
+                            label = f"{search_label} {items} items confirm {attempt}/{CONFIRM_REPEATS}"
+                            progress.begin(label)
+                            try:
+                                observation = asyncio.run(measure(dict(case, items=items), report=progress.state))
+                                if observation["fingerprint"] != identity:
+                                    raise RuntimeError("Counter sources or binaries changed during confirmation")
+                            except (SetupTimeout, OSError, ValueError, RuntimeError, TimeoutError) as error:
+                                # A confirmation that cannot run leaves the searched result as it is.
+                                failed = error
+                                progress.advance(label, f"confirmation failed: {error}", steps=0)
+                                break
+                            fraction = observation["summary"]["progress_fraction_min"]
+                            repeats.append(fraction)
+                            verdict = "pass" if fraction >= MIN_PROGRESS else "below target"
+                            progress.advance(label, f"{verdict} {fraction:.1%}", steps=0)
+                            if fraction < MIN_PROGRESS:
+                                break
+                        result = apply_confirmation(result, known, repeats, error=failed)
                     store.metadata["capacities"].append(dict(case=case, **timing, **result))
                     bound = f"{'at least ' if result['at_least'] else ''}{result['passing_items']} passing items"
+                    confirmation = result.get("confirmation")
+                    if confirmation and not confirmation["confirmed"]:
+                        bound += (
+                            f" (confirmation failed at {confirmation['items']})"
+                            if "error" not in confirmation
+                            else f" (unconfirmed: {confirmation['error']})"
+                        )
                     progress.advance(search_label, ("" if measured else "saved ") + bound)
                 except SetupTimeout as error:
                     complete = False
