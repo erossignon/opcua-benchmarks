@@ -77,8 +77,13 @@ PROFILES: dict[str, dict[str, tuple[dict[str, list[str]], list[str]]]] = {
             {"step_seconds": ["5"], "warmup_seconds": ["3"], "max_clients": ["32"], "max_outstanding": ["64"]},
             ["7"],
         ),
+        # Both observers: a server measurement counts what the server produced, and only a client
+        # measurement records the delivery evidence (notifications, min/max delta, max_gap_ms and the
+        # items covered) that says the client was handed those values. The server search runs first,
+        # because it is the series the published history compares against. Each observer gets its own
+        # capacity search, so this roughly doubles the suite's runtime.
         "subscription": (
-            {"measurement": ["server"], "sampling_ms": ["100"], "publishing_ms": ["1000"]},
+            {"measurement": ["server", "client"], "sampling_ms": ["100"], "publishing_ms": ["1000"]},
             ["1"],
         ),
     },
