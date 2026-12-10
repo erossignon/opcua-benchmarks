@@ -1,35 +1,42 @@
 # When a capacity rung is trustworthy, and when it is a coin flip
 
 The subscription suite reports a capacity: the largest item count whose
-`progress_fraction_min` reaches 0.99. The reported number is reproducible, but
-only while the chosen rung is not marginal. A rung whose `progress_fraction_min`
-lands between about 0.95 and 0.999 can change verdict between repeats.
+`progress_fraction_min` reaches 0.99. A rung whose `progress_fraction_min`
+lands between about 0.95 and 0.999 can change verdict between repeats, so the
+reported capacity for such a rung is a coin flip. The published history does
+not contradict this, because it contains fewer real measurements than it
+appears to.
 
-## The suite is reproducible
+## The published history is not five measurements
 
-Five standard runs on `bench-minipc` report the identical subscription capacity
-for every implementation, over seven weeks:
+The five standard subscription entries before 2026-12-09 report the identical
+capacity for every implementation. That is not reproducibility. Only one of
+them measured anything:
 
-| server | 10-11 | 11-08 | 11-15 | 11-22 | 11-29 |
-|---|---:|---:|---:|---:|---:|
-| asyncua | 544 | 544 | 544 | 544 | 544 |
-| node-opcua | 8704 | 8704 | 8704 | 8704 | 8704 |
-| node-opcua-fronts | 9216 | 9216 | 9216 | 9216 | 9216 |
-| node-opcua-fronts-2 | 9216 | 9216 | 9216 | 9216 | 9216 |
-| o6-python | 2432 | 2432 | 2432 | 2432 | 2432 |
-| open62541 | 40960 | 40960 | 40960 | 40960 | 40960 |
-| ua-dotnet | 448 | 448 | 448 | 448 | 448 |
+| run | date | subscription job |
+|---|---|---|
+| 38127102208 | 10-11 | 147.7 min, success |
+| 42466341568 | 11-08 | 1.3 min, **failure** |
+| 43700179856 | 11-15 | 1.4 min, **failure** |
+| 45010040271 | 11-22 | 1.4 min, **failure** |
+| 46253631472 | 11-29 | 1.4 min, **failure** |
 
-The four November runs are weekly schedules on commit `3fa2988` with identical
-SDK versions and the same failure count. The run of 10-11 (`38127102208`) is on
-a different harness commit, `d03b506`, with node-opcua 2.187.1 and a different
-failure count, and still reports the same seven values. So the reproducibility
-holds across two harness commits and two SDK versions, not only across repeats
-of one configuration.
+In each failing run the `Build workers` step failed and `Run subscription` was
+skipped. But `Build report and summary` and the artifact upload are
+`if: always()`, and the self-hosted runner kept the `bench.db` of the previous
+run, so the report was built from saved observations and `publish` added them
+to the history as a fresh entry. The four November entries are the 10-11
+measurement, republished. Their `failures` count of 51 against 9 is the visible
+symptom.
 
-So this is not a noisy harness. Do not dismiss a changed capacity as variance.
+Clearing the database before a run (commit `d2806d9`) stops this: with no saved
+observations, a failed build produces no results and `bench.ci merge` fails
+loudly instead of republishing.
 
-## But a marginal rung can flip
+So the history holds one real pre-affinity measurement, not five, and nothing
+in it establishes run-to-run reproducibility.
+
+## A marginal rung flips
 
 The reported capacity is a quantized value. It stays identical while the
 underlying metric stays on one side of the bar. Two independent observations
@@ -45,8 +52,9 @@ show that a rung sitting close to the bar does not:
    values than the server produced, so this is one quantity straddling the bar,
    not two quantities.
 
-The four stable weeks are consistent with this: those capacities were not
-marginal. The current `node-opcua-fronts` rungs are — their boundary rungs
+The real measurements of 2026-12-09 and the morning of 2026-12-10 both report
+10240 for the plain arm, so a rung is not always unstable. The current
+`node-opcua-fronts` rungs are marginal, and they — their boundary rungs
 report 0.9890 to 0.9920.
 
 ## What this means for a result
