@@ -84,7 +84,12 @@ jobs:
     # A repository variable picks the machine of scheduled and push runs: a dedicated
     # self-hosted runner gives numbers comparable from one run to the next.
     runs-on: ${{ inputs.runner || vars.BENCH_RUNNER || 'ubuntu-24.04' }}
-    timeout-minutes: 350
+    # A cancelled job still runs the report and the upload, because both are if: always().
+    # A suite cut off mid-search would therefore be reported and published as a complete
+    # one, so a suite's budget must cover its longest honest run. subscription measures two
+    # observers, each with its own capacity search: 241 minutes server-only for the eleven
+    # implementations, so about 480 for both. The others keep the tighter bound.
+    timeout-minutes: ${{ matrix.suite == 'subscription' && 600 || 350 }}
     env:
       BENCH_SERVERS: ${{ inputs.servers }}
       RUNNER_LABEL: ${{ inputs.runner || vars.BENCH_RUNNER || 'ubuntu-24.04' }}
