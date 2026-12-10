@@ -21,6 +21,13 @@
 // are application updates, as for asyncua: this thread writes every item once per sampling period
 // during the armed window, and a server observation counts those writes (counter_source
 // "application_update"). Same arguments and control lines as node_server.mjs.
+//
+// What that counter measures is this loop, not node-opcua's sampler: node_server.mjs advances its
+// counter from the refreshFunc the sampler calls (counter_source "read_callback"), so its number is
+// the rate at which node-opcua samples, while this number is the rate at which the application can
+// write. The sampling and publishing that the fronts parallelise are not on this clock. Read the two
+// flavours' subscription results as different quantities, and keep this loop cheap, because it runs
+// on the engine thread that also pushes the changed values to the session workers.
 import { availableParallelism } from 'node:os';
 import { createInterface } from 'node:readline';
 import { FrontThreadEngine, DataType, Variant, VariantArrayType } from '../common/node/sdk.mjs';
@@ -50,6 +57,16 @@ try {
   const objects = space.findNode('ns=0;i=85');
   const counter = value => new Variant({ dataType: DataType.UInt64, arrayType: VariantArrayType.Scalar,
     value: [Math.floor(value / 0x100000000), value >>> 0] });
+  // One Variant for every write of the producer below. setValueFromSource encodes the value into the
+  // store's shared heap and keeps no reference to it, so these two words can be overwritten in place.
+  const reusedCounter = counter(0);
+  const words = reusedCounter.value;
+  // Items written between two clock reads of the producer. One read per item costs a BigInt per item
+  // per pass on the thread that must also push the changed values to the session workers; at 10k items
+  // and 100 ms sampling that is 100k BigInts a second for a quantity that moves by microseconds. The
+  // price is that a pass ends up to this many items after `end` and charges those items to the interval
+  // of the last read, which at 1000 ms publishing is a bounded error at an interval boundary only.
+  const clockStride = 256;
   const nodes = [];
   for (let i = 0; i < items; i++) {
     nodes.push(space.addVariable({ organizedBy: objects, nodeId: `ns=1;i=${i + 1}`, browseName: `Counter${i}`,
@@ -70,14 +87,22 @@ try {
     while (now() < end) {
       const t = now();
       if (t < due) { await sleep(due - t); continue; }
+      // The index in intervalCounts of the items written now, or -1 outside the measured window.
+      let slot = -1;
       for (let i = 0; i < items; i++) {
-        const admission = now();
-        if (admission >= end) break;
-        values[i]++;
-        nodes[i].setValueFromSource(counter(values[i]));
-        if (measured && admission >= measuredStart && admission < measuredEnd) {
+        if (i % clockStride === 0) {
+          const admission = now();
+          if (admission >= end) break;
+          slot = measured && admission >= measuredStart && admission < measuredEnd
+            ? Number((admission - measuredStart) / intervalNs) : -1;
+        }
+        const value = ++values[i];
+        words[0] = Math.floor(value / 0x100000000);
+        words[1] = value >>> 0;
+        nodes[i].setValueFromSource(reusedCounter);
+        if (slot >= 0) {
           measured[i]++;
-          intervalCounts[Number((admission - measuredStart) / intervalNs)]++;
+          intervalCounts[slot]++;
         }
       }
       due = start + ((now() - start) / period + 1n) * period;
