@@ -9,6 +9,6 @@
     "npm": "11.19.0"
   },
   "dependencies": {
-    "node-opcua": "2.191.0"
+    "node-opcua": "2.193.0"
   }
 }
