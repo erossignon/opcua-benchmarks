@@ -20,6 +20,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 from common.workers import partition_cpus
@@ -93,7 +94,23 @@ class PartitionCpusTest(unittest.TestCase):
     def test_missing_topology_falls_back_to_numeric_split(self) -> None:
         with mock.patch.object(os, "sched_getaffinity", create=True, return_value=set(range(16))):
             self.assertEqual(partition_cpus(16, sysfs=self.root), (set(range(8)), set(range(8, 16))))
-            self.assertEqual(partition_cpus(5, sysfs=self.root), ({0, 1, 2}, {3, 4}))
+        with mock.patch.object(os, "sched_getaffinity", create=True, return_value={4, 8, 12, 14, 15}):
+            self.assertEqual(partition_cpus(16, sysfs=self.root), ({4, 8, 12}, {14, 15}))
+
+    def test_partial_topology_keeps_the_allowed_mask(self) -> None:
+        self.assertEqual(self.split({4: "4,12", 12: "bad"}, {4, 12}), ({4}, {12}))
+
+    def test_inconsistent_topology_never_assigns_a_cpu_twice(self) -> None:
+        self.assertEqual(self.split({4: "4,12", 12: "12"}), ({4}, {12}))
+
+    def test_only_one_physical_core_allowed(self) -> None:
+        with self.assertRaisesRegex(RuntimeError, "at least two"):
+            self.split(pairs_n_n_plus(8), {4, 12})
+
+    def test_only_one_allowed_cpu_without_topology(self) -> None:
+        with mock.patch.object(os, "sched_getaffinity", create=True, return_value={12}):
+            with self.assertRaisesRegex(RuntimeError, "at least two"):
+                partition_cpus(16, sysfs=self.root)
 
     def test_without_affinity_support_falls_back_to_numeric_split(self) -> None:
         original = getattr(os, "sched_getaffinity", None)
@@ -112,6 +129,24 @@ class PartitionCpusTest(unittest.TestCase):
 
     def test_empty_total(self) -> None:
         self.assertEqual(partition_cpus(0, sysfs=self.root), (set(), set()))
+
+
+class ServerLimitsAffinityTest(unittest.TestCase):
+    def test_amend_requires_the_same_recorded_placement(self) -> None:
+        from server_limits import run
+
+        store = SimpleNamespace(metadata={}, stored_metadata={}, results={})
+        with mock.patch.object(run, "partition_cpus", return_value=({12, 4}, {13, 5})):
+            run.prepare_cpu_affinity(store, amend=False)
+            self.assertEqual(store.metadata["cpu_affinity"], {"server": [4, 12], "clients": [5, 13]})
+            store.results = {"cell": {"runs": [{}]}}
+            with self.assertRaisesRegex(RuntimeError, "CPU affinity"):
+                run.prepare_cpu_affinity(store, amend=True)
+            store.stored_metadata = store.metadata.copy()
+            run.prepare_cpu_affinity(store, amend=True)
+        with mock.patch.object(run, "partition_cpus", return_value=({4, 5}, {12, 13})):
+            with self.assertRaisesRegex(RuntimeError, "CPU affinity"):
+                run.prepare_cpu_affinity(store, amend=True)
 
 
 if __name__ == "__main__":

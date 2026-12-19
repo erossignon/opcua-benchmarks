@@ -75,7 +75,12 @@ def _core_groups(allowed: set[int], sysfs: Path = _CPU_SYSFS) -> list[frozenset[
             siblings = _parse_cpu_list((sysfs / f"cpu{cpu}" / "topology" / "thread_siblings_list").read_text())
         except (OSError, ValueError):
             return None
-        groups[frozenset(siblings & allowed) or frozenset((cpu,))] = None
+        if cpu not in siblings:
+            return None
+        groups[frozenset(siblings & allowed)] = None
+    # Inconsistent sibling lists can otherwise assign the same CPU to both sides.
+    if sum(map(len, groups)) != len(allowed):
+        return None
     return sorted(groups, key=min)
 
 
@@ -84,7 +89,8 @@ def partition_cpus(total: int, *, single_core: bool = False, sysfs: Path = _CPU_
 
     The server gets ``ceil(cores / 2)`` whole cores (every SMT sibling) and the clients the
     remaining whole cores, so the two never share a core whatever the CPU numbering. Without
-    readable topology files (non-Linux, containers) the logical CPUs are split numerically.
+    readable topology files, split only the allowed logical CPUs in numeric order.
+    A known single physical core cannot provide separate server and client cores.
     With ``single_core`` the server gets one allowed CPU and the clients exclude its siblings.
     """
     if single_core:
@@ -101,17 +107,21 @@ def partition_cpus(total: int, *, single_core: bool = False, sysfs: Path = _CPU_
     if total <= 0:
         return set(), set()
     if hasattr(os, "sched_getaffinity"):
-        cores = _core_groups(set(os.sched_getaffinity(0)), sysfs)
-        if cores is not None and len(cores) > 1:
-            server_cores = (len(cores) + 1) // 2
-            return (
-                set().union(*cores[:server_cores]),
-                set().union(*cores[server_cores:]),
-            )
-    server_count = (total + 1) // 2
-    server_cpus = set(range(server_count))
-    client_cpus = set(range(server_count, total))
-    return server_cpus, client_cpus
+        allowed = set(os.sched_getaffinity(0))
+        cores = _core_groups(allowed, sysfs)
+    else:
+        allowed = set(range(total))
+        cores = None
+    if cores is None:
+        if len(allowed) < 2:
+            raise RuntimeError("Split CPU allocation requires at least two allowed CPUs")
+        cpus = sorted(allowed)
+        middle = (len(cpus) + 1) // 2
+        return set(cpus[:middle]), set(cpus[middle:])
+    if len(cores) < 2:
+        raise RuntimeError("Split CPU allocation requires at least two available physical cores")
+    middle = (len(cores) + 1) // 2
+    return set().union(*cores[:middle]), set().union(*cores[middle:])
 
 
 def compose_preexec(*fns: Callable[[], None] | None) -> Callable[[], None] | None:
