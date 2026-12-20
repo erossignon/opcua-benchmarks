@@ -1,0 +1,199 @@
+{
+ "id": "2026-12-20-50601744795",
+ "date": "2026-12-20T17:03:17Z",
+ "profile": "standard",
+ "trigger": "schedule",
+ "ref": "sterfive",
+ "commit": "2f7a1a26d88ebfedca974584b301b41a912ee3e9",
+ "url": "https://github.com/erossignon/opcua-benchmarks/actions/runs/50601744795",
+ "runner": {
+  "label": "bench-minipc",
+  "cpu": "Intel(R) Celeron(R) J4125 CPU @ 2.00GHz",
+  "cores": 4,
+  "memory_gb": 3.7
+ },
+ "versions": {
+  "node-opcua": "2.196.0",
+  "asyncua": "2.2.0",
+  "o6-python": "3.1.2",
+  "milo": "1.2.0-RC4",
+  "gopcua": "v0.9.5",
+  "s2opc": "1.7.4",
+  "open62541": "dd3e585221f8",
+  "ua-dotnet": "2.0.1",
+  "node-opcua-fronts": "2.196.0",
+  "node-opcua-fronts-2": "2.196.0"
+ },
+ "failures": 1,
+ "metrics": [
+  {
+   "suite": "subscription",
+   "case": "client sampling 100 ms, publishing 1000 ms",
+   "server": "asyncua",
+   "value": 1152.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "client sampling 100 ms, publishing 1000 ms",
+   "server": "gopcua",
+   "value": 6656.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "client sampling 100 ms, publishing 1000 ms",
+   "server": "milo",
+   "value": 18432.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "client sampling 100 ms, publishing 1000 ms",
+   "server": "node-opcua",
+   "value": 10240.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "client sampling 100 ms, publishing 1000 ms",
+   "server": "node-opcua-fronts",
+   "value": 20480.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "client sampling 100 ms, publishing 1000 ms",
+   "server": "node-opcua-fronts-2",
+   "value": 16384.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "client sampling 100 ms, publishing 1000 ms",
+   "server": "o6-python",
+   "value": 3328.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "client sampling 100 ms, publishing 1000 ms",
+   "server": "open62541",
+   "value": 45056.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "client sampling 100 ms, publishing 1000 ms",
+   "server": "s2opc",
+   "value": 896.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "client sampling 100 ms, publishing 1000 ms",
+   "server": "ua-dotnet",
+   "value": 22528.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "async-opcua",
+   "value": 24576.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "asyncua",
+   "value": 1216.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "gopcua",
+   "value": 6656.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "milo",
+   "value": 18432.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "node-opcua",
+   "value": 10240.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "node-opcua-fronts",
+   "value": 20480.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "node-opcua-fronts-2",
+   "value": 20480.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "o6-python",
+   "value": 3072.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "open62541",
+   "value": 45056.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "s2opc",
+   "value": 896.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  },
+  {
+   "suite": "subscription",
+   "case": "server sampling 100 ms, publishing 1000 ms",
+   "server": "ua-dotnet",
+   "value": 22528.0,
+   "unit": "monitored items",
+   "higher_is_better": true
+  }
+ ],
+ "report": ""
+}
