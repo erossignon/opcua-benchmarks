@@ -1,0 +1,2010 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Server capacity · ci</title><!-- server-capacity-report:v9 -->
+<style>
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+.viz-root { min-height: 100vh; background: var(--plane); color: var(--primary); color-scheme: light;
+  --surface: #fcfcfb; --plane: #f9f9f7; --primary: #0b0b0b; --secondary: #52514e;
+  --muted: #898781; --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --accent: #2a78d6; --ghost: rgba(11,11,11,0.05); --good: #0ca30c; --warn: #b7791f; --critical: #d03b3b; }
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root { color-scheme: dark; --surface: #1a1a19; --plane: #0d0d0d; --primary: #ffffff; --secondary: #c3c2b7;
+  --muted: #898781; --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --accent: #3987e5; --ghost: rgba(255,255,255,0.07); --good: #0ca30c; --warn: #d4a72c; --critical: #d03b3b; }
+}
+:root[data-theme="dark"] .viz-root { color-scheme: dark; --surface: #1a1a19; --plane: #0d0d0d; --primary: #ffffff; --secondary: #c3c2b7;
+  --muted: #898781; --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+  --accent: #3987e5; --ghost: rgba(255,255,255,0.07); --good: #0ca30c; --warn: #d4a72c; --critical: #d03b3b; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 72px; }
+header.page { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 22px; }
+header.page h1 { font-size: 22px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+header.page p { margin: 0; color: var(--secondary); font-size: 13px; line-height: 1.55; max-width: 68ch; }
+.spacer { flex: 1 1 auto; }
+.presets { display: flex; gap: 6px; margin-left: auto; }
+.presets button { font: inherit; border: 1px solid var(--border); background: transparent; border-radius: 7px;
+  padding: 4px 9px; font-size: 12px; color: var(--secondary); cursor: pointer; }
+.presets button:hover { background: var(--ghost); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px 18px 14px; margin-bottom: 22px; }
+.card > header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+.card h2 { font-size: 15px; font-weight: 600; margin: 0; }
+.card .q { font-size: 12.5px; color: var(--muted); }
+.card .caption { font-size: 13px; color: var(--secondary); line-height: 1.55; margin: 12px 2px 0;
+  border-top: 1px solid var(--border); padding-top: 11px; }
+.card .caption + .caption { border-top: 0; padding-top: 0; }
+.tablewrap { overflow-x: auto; margin-top: 4px; }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;
+  position: sticky; top: 0; background: var(--surface); }
+td { font-variant-numeric: tabular-nums; color: var(--secondary); }
+td.key { color: var(--primary); }
+td.left, th.left { text-align: left; }
+.badge { font-size: 11px; border-radius: 4px; padding: 1px 6px; border: 1px solid currentColor; }
+.badge.good { color: var(--good); } .badge.warn { color: var(--warn); } .badge.bad { color: var(--critical); }
+.meter { display: block; height: 8px; border-radius: 3px; background: var(--accent); min-width: 2px; }
+details { margin: 10px 2px; }
+details > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--secondary); }
+details .tablewrap { max-height: 70vh; overflow: auto; margin-top: 8px; }
+pre { white-space: pre-wrap; font-size: 12px; color: var(--muted); }
+footer.page { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 34px; }
+</style></head><body><div class="viz-root"><div class="wrap">
+<header class="page"><div><h1>Server capacity · ci</h1>
+<p>Search finished · Intel(R) Celeron(R) J4125 CPU @ 2.00GHz · server CPUs [0, 1] · client CPUs [2, 3]</p></div>
+<div class="spacer"></div><div class="presets"><button type="button" data-themetoggle>Dark theme</button></div></header>
+<section class="card"><header><h2>1. Capacity per SDK</h2><span class="q">how many scalar Reads per second each server sustained</span></header>
+<div class="tablewrap"><table><tr><th>SDK</th><th class="left">Status</th><th>Requests/s</th><th>×slower than the fastest</th><th class="left"></th></tr>
+<tr><td class="key">async-opcua</td><td class="left"><span class="badge good">confirmed</span></td><td>83,976</td><td>×1.0</td><td class="left" style="width:30%"><span class="meter" style="width:100.0%"></span></td></tr><tr><td class="key">node-opcua-fronts-2</td><td class="left"><span class="badge warn">variable</span></td><td>71,794</td><td>×1.2</td><td class="left" style="width:30%"><span class="meter" style="width:85.5%"></span></td></tr><tr><td class="key">milo</td><td class="left"><span class="badge good">confirmed</span></td><td>61,072</td><td>×1.4</td><td class="left" style="width:30%"><span class="meter" style="width:72.7%"></span></td></tr><tr><td class="key">open62541</td><td class="left"><span class="badge good">confirmed</span></td><td>60,718</td><td>×1.4</td><td class="left" style="width:30%"><span class="meter" style="width:72.3%"></span></td></tr><tr><td class="key">node-opcua-fronts</td><td class="left"><span class="badge good">confirmed</span></td><td>46,618</td><td>×1.8</td><td class="left" style="width:30%"><span class="meter" style="width:55.5%"></span></td></tr><tr><td class="key">ua-dotnet</td><td class="left"><span class="badge warn">variable</span></td><td>31,036</td><td>×2.7</td><td class="left" style="width:30%"><span class="meter" style="width:37.0%"></span></td></tr><tr><td class="key">o6-python</td><td class="left"><span class="badge good">confirmed</span></td><td>29,950</td><td>×2.8</td><td class="left" style="width:30%"><span class="meter" style="width:35.7%"></span></td></tr><tr><td class="key">node-opcua</td><td class="left"><span class="badge good">confirmed</span></td><td>27,338</td><td>×3.1</td><td class="left" style="width:30%"><span class="meter" style="width:32.6%"></span></td></tr><tr><td class="key">s2opc</td><td class="left"><span class="badge good">confirmed</span></td><td>25,558</td><td>×3.3</td><td class="left" style="width:30%"><span class="meter" style="width:30.4%"></span></td></tr><tr><td class="key">gopcua</td><td class="left"><span class="badge good">confirmed</span></td><td>12,086</td><td>×6.9</td><td class="left" style="width:30%"><span class="meter" style="width:14.4%"></span></td></tr><tr><td class="key">asyncua</td><td class="left"><span class="badge good">confirmed</span></td><td>4,806</td><td>×17.5</td><td class="left" style="width:30%"><span class="meter" style="width:5.7%"></span></td></tr></table></div>
+<p class="caption">The stored estimate of each search: the highest confirmed load, which does not prove an absolute
+server maximum. <em>client-limited</em>: every confirmation repeat had its clients at 90%
+or more of their 2 CPUs, or never waiting on the server, so the load generator, not the server,
+set the number.</p></section>
+<section class="card"><header><h2>2. Observed throughput by SDK</h2><span class="q">search-space and confirmation means</span></header>
+<div style="height:600px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.7.0.min.js" integrity="sha256-jvTGqxNp8AGWEcvNLVuKr+8j5dGe9Yw51LQkmDH+IYA=" crossorigin="anonymous"></script>                <div id="0b7082d6-841c-4d48-9b49-8e6c9968846a" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("0b7082d6-841c-4d48-9b49-8e6c9968846a")) {                    Plotly.newPlot(                        "0b7082d6-841c-4d48-9b49-8e6c9968846a",                        [{"customdata":[[18,2],[18,2],[15,5],[9,5],[15,2],[17,2],[6,5],[19,1],[17,2],[17,2],[17,2]],"hovertemplate":"%{y}\u003cbr\u003eSearch-space mean: %{x:,.1f} requests\u002fs\u003cbr\u003eSuccessful load configurations: %{customdata[0]}\u003cbr\u003eExcluded probes: %{customdata[1]}\u003cbr\u003e*Some loads may leave the server unsaturated.\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","marker":{"color":"#94a3b8"},"name":"Search-space mean*","orientation":"h","text":["52,563","26,958","4,686","23,874","25,090","43,360","23,798","10,994","39,832","63,702","55,309"],"textposition":"inside","x":[52562.944444444445,26958.38888888889,4685.733333333334,23873.555555555555,25089.933333333334,43359.82352941176,23797.666666666668,10993.578947368422,39831.76470588235,63702.05882352941,55309.05882352941],"y":["open62541","o6-python","asyncua","ua-dotnet","node-opcua","milo","s2opc","gopcua","node-opcua-fronts","async-opcua","node-opcua-fronts-2"],"type":"bar","textfont":{"size":12}},{"customdata":[[6,2,"2,120.1","4,495,034.3",0],[6,2,"134.6","18,111.6",0],[6,2,"23.9","570.3",0],[3,1,"3,354.9","11,255,186.6",0],[6,2,"266.7","71,134.7",0],[6,2,"430.4","185,249.8",0],[3,1,"45.3","2,052.2",0],[6,2,"32.4","1,052.0",0],[6,2,"715.8","512,390.6",0],[6,2,"1,565.9","2,452,056.4",0],[5,2,"15,415.3","237,632,551.9",1]],"error_x":{"array":[2120.149603605054,134.57925174409314,23.880256838373132,3354.8750473502487,266.71082967638694,430.4066003985844,45.30176596999283,32.43519179327705,715.8146408114324,1565.9043287080685,15415.334959870317],"color":"#172554","symmetric":true,"thickness":2,"type":"data","width":6},"hovertemplate":"%{y}\u003cbr\u003eConfirmation mean: %{x:,.1f} requests\u002fs\u003cbr\u003eSuccessful repeats: %{customdata[0]}\u003cbr\u003eSelected load configurations: %{customdata[1]}\u003cbr\u003eSample SD: %{customdata[2]} requests\u002fs\u003cbr\u003eSample variance: %{customdata[3]} (requests\u002fs)\u00b2\u003cbr\u003eExcluded repeats: %{customdata[4]}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","marker":{"color":"#2878b5"},"name":"Confirmation mean \u00b11 SD","orientation":"h","text":["56,392","29,732","4,783","29,083","27,078","60,674","25,511","12,057","45,683","82,249","60,506"],"textposition":"inside","x":[56392.083333333336,29732.25,4782.833333333333,29083.333333333332,27077.666666666668,60673.916666666664,25511.0,12056.916666666666,45683.0,82249.33333333333,60505.9],"y":["open62541","o6-python","asyncua","ua-dotnet","node-opcua","milo","s2opc","gopcua","node-opcua-fronts","async-opcua","node-opcua-fronts-2"],"type":"bar","textfont":{"size":12}}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"yaxis":{"title":{"text":"Server SDK"},"type":"category","categoryorder":"array","categoryarray":["open62541","o6-python","asyncua","ua-dotnet","node-opcua","milo","s2opc","gopcua","node-opcua-fronts","async-opcua","node-opcua-fronts-2"],"autorange":"reversed","gridcolor":"rgba(138,137,132,0.25)","automargin":true},"xaxis":{"title":{"text":"Throughput (requests\u002fs)"},"rangemode":"tozero","tickformat":",","gridcolor":"rgba(138,137,132,0.25)","zerolinecolor":"rgba(138,137,132,0.4)"},"legend":{"orientation":"h","y":1.1},"margin":{"r":50,"b":105},"title":{"text":""},"barmode":"group","bargap":0.25,"bargroupgap":0.08,"height":600,"annotations":[{"align":"left","showarrow":false,"text":"*Tested successful loads only; some may leave the server unsaturated.\u003cbr\u003eSearch-space mean depends on the explored configurations.","x":0,"xanchor":"left","xref":"paper","y":-0.19,"yref":"paper"}],"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13,"color":"#8a8984"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)"},                        {"responsive": true}                    )                };            </script>        </div>
+<p class="caption"><strong>Search-space mean:</strong> each successfully tested load configuration has equal weight,
+using discovery measurements only. Some loads may offer insufficient work to saturate the server,
+leaving capacity unused. This average depends on the configurations explored; it is neither maximum
+capacity nor typical production performance.</p>
+<p class="caption"><strong>Confirmation mean:</strong> combines fresh successful repeats across all selected top-decile
+load configurations. Discovery measurements do not contribute. Whiskers show ±1 sample standard
+deviation across these repeats, reflecting both differences between selected loads and variation
+between repeats; they are not a confidence interval or a maximum. Hover shows sample counts,
+excluded failures and sample variance. Slow successful repeats remain included.
+Fewer than two successful repeats means variability is unknown, not zero.</p>
+<p class="caption">Failed and invalid probes are excluded from both means and retained in the evidence below.
+Named runs are kept separate.</p></section>
+<section class="card"><header><h2>3. Every probe</h2><span class="q">requests/s against the total outstanding requests</span></header>
+<div style="height:480px; width:100%;">                            <div id="c4a35fe8-d1ee-440d-8f36-1fd89f207a2b" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("c4a35fe8-d1ee-440d-8f36-1fd89f207a2b")) {                    Plotly.newPlot(                        "c4a35fe8-d1ee-440d-8f36-1fd89f207a2b",                        [{"marker":{"symbol":["circle","circle","circle","circle","x","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","x","circle"]},"mode":"markers","name":"async-opcua discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 128 outstanding","16 clients \u00d7 32 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 512 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,512,8,2048,512,128,256,64,1024,16,512,128,2048,32,1024,256,4096,64],"y":[36623.0,33743.0,32653.0,30542.0,69782.0,78974.0,68268.0,76964.0,73668.0,67918.0,59516.0,80433.0,81553.0,68713.0,66664.0,73577.0,83758.0,65608.0,69368.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle"]},"mode":"markers","name":"async-opcua confirmation","text":["4 clients \u00d7 32 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 32 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 32 outstanding"],"x":[128,128,128,256,256,256],"y":[80918.0,80724.5,80862.0,83296.0,83975.5,83720.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","x","circle","circle","circle","x","circle","circle","circle","x","circle","circle","circle","x","circle","circle","circle","x","circle"]},"mode":"markers","name":"asyncua discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 128 outstanding","16 clients \u00d7 32 outstanding","16 clients \u00d7 512 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 512 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,512,8,2048,512,8192,128,256,64,1024,16,512,128,2048,32,1024,256,4096,64],"y":[4751.0,4719.0,0,4592.0,4628.0,4680.0,0,4641.0,4744.0,4763.0,0,4665.0,4740.0,4765.0,0,4651.0,4631.0,4685.0,0,4631.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle"]},"mode":"markers","name":"asyncua confirmation","text":["2 clients \u00d7 32 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 32 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 32 outstanding"],"x":[64,64,64,128,128,128],"y":[4785.0,4778.0,4740.0,4803.5,4806.5,4784.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle","x","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle"]},"mode":"markers","name":"gopcua discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 128 outstanding","16 clients \u00d7 32 outstanding","16 clients \u00d7 512 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 512 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,512,8,2048,512,8192,128,256,64,1024,16,512,128,2048,32,1024,256,4096,64],"y":[9229.0,9197.0,9238.0,9131.0,11929.0,11796.0,11449.0,11951.0,9994.0,10055.0,10025.0,10166.0,12071.0,12026.0,11965.0,12050.0,12126.0,11896.0,11847.0,12186.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle"]},"mode":"markers","name":"gopcua confirmation","text":["8 clients \u00d7 128 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 8 outstanding","8 clients \u00d7 8 outstanding","8 clients \u00d7 8 outstanding"],"x":[1024,1024,1024,64,64,64],"y":[12081.5,12017.5,12083.5,12018.0,12054.5,12086.5],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","x","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","x","circle"]},"mode":"markers","name":"milo discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 128 outstanding","16 clients \u00d7 32 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 512 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,512,8,2048,512,128,256,64,1024,16,512,128,2048,32,1024,256,4096,64],"y":[23332.0,14330.0,36607.0,8552.0,60459.0,57260.0,47929.0,58344.0,56599.0,59497.0,41998.0,60536.0,43676.0,57400.0,41276.0,60302.0,39833.0,57105.0,29646.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle"]},"mode":"markers","name":"milo confirmation","text":["4 clients \u00d7 128 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 128 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 128 outstanding"],"x":[512,512,512,1024,1024,1024],"y":[60315.5,59990.5,60933.5,61072.5,60741.5,60990.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","x","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","x","circle"]},"mode":"markers","name":"node-opcua discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 512 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,512,8,128,256,64,1024,16,512,128,2048,32,1024,256,4096,64],"y":[26755.0,24677.0,27136.0,19836.0,0,27334.0,25989.0,26441.0,22304.0,26916.0,25854.0,26606.0,22272.0,26797.0,25536.0,26362.0,21896.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle"]},"mode":"markers","name":"node-opcua confirmation","text":["1 clients \u00d7 512 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 512 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 128 outstanding"],"x":[512,512,512,256,256,256],"y":[26781.5,27186.0,27105.0,26725.5,27329.5,27338.5],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","x","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","x","circle"]},"mode":"markers","name":"node-opcua-fronts discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 128 outstanding","16 clients \u00d7 32 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 512 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,512,8,2048,512,128,256,64,1024,16,512,128,2048,32,1024,256,4096,64],"y":[45106.0,39115.0,39216.0,26921.0,44441.0,40945.0,33136.0,45891.0,43495.0,45378.0,33514.0,46074.0,43199.0,43596.0,34610.0,41000.0,41940.0,43666.0,34004.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle"]},"mode":"markers","name":"node-opcua-fronts confirmation","text":["2 clients \u00d7 128 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 128 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 128 outstanding"],"x":[256,256,256,512,512,512],"y":[46618.5,46124.5,46128.5,44776.0,45386.0,45064.5],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","x","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","x","circle"]},"mode":"markers","name":"node-opcua-fronts-2 discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 128 outstanding","16 clients \u00d7 32 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 512 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,512,8,2048,512,128,256,64,1024,16,512,128,2048,32,1024,256,4096,64],"y":[44652.0,38547.0,39042.0,27582.0,65241.0,67787.0,53865.0,70451.0,62212.0,70241.0,41842.0,44354.0,65874.0,69853.0,48051.0,73225.0,68652.0,68647.0,54024.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","x"]},"mode":"markers","name":"node-opcua-fronts-2 confirmation","text":["2 clients \u00d7 128 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 128 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 128 outstanding"],"x":[256,256,256,1024,1024,1024],"y":[43802.5,71794.0,43439.0,71521.5,71972.5,70599.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle","x","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","x","circle"]},"mode":"markers","name":"o6-python discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 128 outstanding","16 clients \u00d7 32 outstanding","16 clients \u00d7 512 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 512 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,512,8,2048,512,8192,128,256,64,1024,16,512,128,2048,32,1024,256,4096,64],"y":[27106.0,26547.0,29761.0,24403.0,27561.0,27242.0,29539.0,25478.0,27308.0,26645.0,29684.0,24983.0,27466.0,26671.0,29606.0,25270.0,27443.0,26826.0,29629.0,25251.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle"]},"mode":"markers","name":"o6-python confirmation","text":["1 clients \u00d7 512 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 512 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 512 outstanding"],"x":[512,512,512,1024,1024,1024],"y":[29550.0,29784.0,29716.0,29744.0,29950.0,29649.5],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle","x","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","circle","x","circle"]},"mode":"markers","name":"open62541 discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 128 outstanding","16 clients \u00d7 32 outstanding","16 clients \u00d7 512 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 128 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 512 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,512,8,2048,512,8192,128,256,64,1024,16,512,128,2048,32,1024,256,4096,64],"y":[53331.0,53724.0,38731.0,47969.0,54543.0,53746.0,61068.0,50860.0,54515.0,53556.0,54597.0,50411.0,54569.0,53216.0,63213.0,50666.0,54547.0,53702.0,56321.0,50237.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle","circle","circle","circle"]},"mode":"markers","name":"open62541 confirmation","text":["2 clients \u00d7 512 outstanding","2 clients \u00d7 512 outstanding","2 clients \u00d7 512 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 512 outstanding","4 clients \u00d7 512 outstanding"],"x":[1024,1024,1024,2048,2048,2048],"y":[55524.0,55524.0,55436.5,55596.5,60718.5,55553.0],"type":"scatter"},{"marker":{"symbol":["x","circle","circle","x","x","circle","circle","x","circle","x","circle"]},"mode":"markers","name":"s2opc discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,8,128,256,64,16,128,32,256,64],"y":[13686.0,22302.0,25567.0,16746.0,8441.0,25428.0,23592.0,13742.0,24574.0,8064.0,21323.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle"]},"mode":"markers","name":"s2opc confirmation","text":["1 clients \u00d7 8 outstanding","1 clients \u00d7 8 outstanding","1 clients \u00d7 8 outstanding"],"x":[8,8,8],"y":[25557.5,25508.5,25467.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","x","circle","x","circle","x","circle","circle","x","circle","circle","x","circle"]},"mode":"markers","name":"ua-dotnet discovery","text":["1 clients \u00d7 128 outstanding","1 clients \u00d7 32 outstanding","1 clients \u00d7 512 outstanding","1 clients \u00d7 8 outstanding","16 clients \u00d7 32 outstanding","16 clients \u00d7 8 outstanding","2 clients \u00d7 128 outstanding","2 clients \u00d7 32 outstanding","2 clients \u00d7 8 outstanding","4 clients \u00d7 128 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 8 outstanding","8 clients \u00d7 32 outstanding","8 clients \u00d7 8 outstanding"],"x":[128,32,512,8,512,128,256,64,16,512,128,32,256,64],"y":[20783.0,14324.0,20953.0,5357.0,16254.0,30393.0,26368.0,29010.0,25320.0,23307.0,31103.0,28124.0,23581.0,30448.0],"type":"scatter"},{"marker":{"symbol":["circle","circle","circle"]},"mode":"markers","name":"ua-dotnet confirmation","text":["4 clients \u00d7 32 outstanding","4 clients \u00d7 32 outstanding","4 clients \u00d7 32 outstanding"],"x":[128,128,128],"y":[25209.5,31004.5,31036.0],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"title":{"text":"Total outstanding requests"},"type":"log","gridcolor":"rgba(138,137,132,0.25)","zerolinecolor":"rgba(138,137,132,0.4)"},"yaxis":{"title":{"text":"Successful requests\u002fs"},"gridcolor":"rgba(138,137,132,0.25)","automargin":true},"font":{"family":"system-ui, -apple-system, \"Segoe UI\", sans-serif","size":13,"color":"#8a8984"},"paper_bgcolor":"rgba(0,0,0,0)","plot_bgcolor":"rgba(0,0,0,0)","legend":{"orientation":"h","y":-0.2},"height":480},                        {"responsive": true}                    )                };            </script>        </div>
+<p class="caption">Measurement method: ranked_candidates_v1. Explore client counts and pipeline depths on a bounded geometric grid; select the top 10% of successful discovery configurations (at least one), then repeat each selected configuration n times in rotated order. The selected list is saved before confirmation. Confirmation means and sample variances use only fresh confirmation measurements, never the discovery measurement that selected a candidate. Confirmed means the selected load completed its repeats successfully; it does not prove an absolute server maximum.</p>
+<details><summary>All measured load configurations (requests/s)</summary><div class="tablewrap">
+<table><tr><th>SDK</th><th>Load</th><th>Maximum</th><th>Mean</th><th>Sample SD</th><th>Successful probes</th><th>Failed probes</th></tr><tr><td>async-opcua</td><td>8c × 32o</td><td>83,976</td><td>83,664</td><td>343</td><td>3</td><td>0</td></tr><tr><td>async-opcua</td><td>4c × 32o</td><td>81,553</td><td>80,835</td><td>100</td><td>3</td><td>0</td></tr><tr><td>async-opcua</td><td>4c × 128o</td><td>80,433</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>16c × 32o</td><td>78,974</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>2c × 128o</td><td>76,964</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>2c × 32o</td><td>73,668</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>8c × 128o</td><td>73,577</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>8c × 8o</td><td>69,368</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>4c × 512o</td><td>68,713</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>16c × 8o</td><td>68,268</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>2c × 512o</td><td>67,918</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>4c × 8o</td><td>66,664</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>2c × 8o</td><td>59,516</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>1c × 128o</td><td>36,623</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>1c × 32o</td><td>33,743</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>1c × 512o</td><td>32,653</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>async-opcua</td><td>1c × 8o</td><td>30,542</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>4c × 32o</td><td>4,806</td><td>4,798</td><td>12</td><td>3</td><td>0</td></tr><tr><td>asyncua</td><td>2c × 32o</td><td>4,785</td><td>4,768</td><td>24</td><td>3</td><td>0</td></tr><tr><td>asyncua</td><td>1c × 128o</td><td>4,751</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>2c × 128o</td><td>4,744</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>4c × 128o</td><td>4,740</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>1c × 32o</td><td>4,719</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>8c × 32o</td><td>4,685</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>16c × 32o</td><td>4,680</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>2c × 8o</td><td>4,665</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>4c × 8o</td><td>4,651</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>16c × 8o</td><td>4,641</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>8c × 8o</td><td>4,631</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>8c × 128o</td><td>4,631</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>16c × 128o</td><td>4,628</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>asyncua</td><td>1c × 8o</td><td>4,592</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>8c × 8o</td><td>12,186</td><td>12,053</td><td>34</td><td>3</td><td>0</td></tr><tr><td>gopcua</td><td>8c × 128o</td><td>12,126</td><td>12,061</td><td>38</td><td>3</td><td>0</td></tr><tr><td>gopcua</td><td>4c × 128o</td><td>12,071</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>4c × 8o</td><td>12,050</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>4c × 32o</td><td>12,026</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>4c × 512o</td><td>11,965</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>16c × 8o</td><td>11,951</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>16c × 128o</td><td>11,929</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>8c × 32o</td><td>11,896</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>8c × 512o</td><td>11,847</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>16c × 32o</td><td>11,796</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>2c × 8o</td><td>10,166</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>2c × 32o</td><td>10,055</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>2c × 512o</td><td>10,025</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>2c × 128o</td><td>9,994</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>1c × 512o</td><td>9,238</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>1c × 128o</td><td>9,229</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>1c × 32o</td><td>9,197</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>gopcua</td><td>1c × 8o</td><td>9,131</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>8c × 128o</td><td>61,072</td><td>60,935</td><td>172</td><td>3</td><td>0</td></tr><tr><td>milo</td><td>4c × 128o</td><td>60,934</td><td>60,413</td><td>479</td><td>3</td><td>0</td></tr><tr><td>milo</td><td>2c × 512o</td><td>59,497</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>2c × 128o</td><td>58,344</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>4c × 512o</td><td>57,400</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>16c × 32o</td><td>57,260</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>2c × 32o</td><td>56,599</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>16c × 8o</td><td>47,929</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>4c × 32o</td><td>43,676</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>2c × 8o</td><td>41,998</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>4c × 8o</td><td>41,276</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>8c × 32o</td><td>39,833</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>1c × 512o</td><td>36,607</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>8c × 8o</td><td>29,646</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>1c × 128o</td><td>23,332</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>1c × 32o</td><td>14,330</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>milo</td><td>1c × 8o</td><td>8,552</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>2c × 128o</td><td>27,338</td><td>27,131</td><td>351</td><td>3</td><td>0</td></tr><tr><td>node-opcua</td><td>1c × 512o</td><td>27,186</td><td>27,024</td><td>214</td><td>3</td><td>0</td></tr><tr><td>node-opcua</td><td>4c × 128o</td><td>26,916</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>8c × 128o</td><td>26,797</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>1c × 128o</td><td>26,755</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>4c × 512o</td><td>26,606</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>2c × 512o</td><td>26,441</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>2c × 32o</td><td>25,989</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>4c × 32o</td><td>25,854</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>8c × 32o</td><td>25,536</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>1c × 32o</td><td>24,677</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>2c × 8o</td><td>22,304</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>4c × 8o</td><td>22,272</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>8c × 8o</td><td>21,896</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua</td><td>1c × 8o</td><td>19,836</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>2c × 128o</td><td>46,618</td><td>46,290</td><td>284</td><td>3</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>4c × 128o</td><td>46,074</td><td>45,076</td><td>305</td><td>3</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>2c × 512o</td><td>45,378</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>1c × 128o</td><td>45,106</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>4c × 512o</td><td>43,596</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>2c × 32o</td><td>43,495</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>4c × 32o</td><td>43,199</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>8c × 32o</td><td>41,940</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>8c × 128o</td><td>41,000</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>16c × 32o</td><td>40,945</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>1c × 512o</td><td>39,216</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>1c × 32o</td><td>39,115</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>4c × 8o</td><td>34,610</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>8c × 8o</td><td>34,004</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>2c × 8o</td><td>33,514</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>16c × 8o</td><td>33,136</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts</td><td>1c × 8o</td><td>26,921</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>8c × 128o</td><td>73,225</td><td>71,747</td><td>319</td><td>2</td><td>1</td></tr><tr><td>node-opcua-fronts-2</td><td>2c × 128o</td><td>71,794</td><td>53,012</td><td>16,267</td><td>3</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>2c × 512o</td><td>70,241</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>4c × 512o</td><td>69,853</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>8c × 32o</td><td>68,652</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>16c × 32o</td><td>67,787</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>4c × 32o</td><td>65,874</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>2c × 32o</td><td>62,212</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>8c × 8o</td><td>54,024</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>16c × 8o</td><td>53,865</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>4c × 8o</td><td>48,051</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>1c × 128o</td><td>44,652</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>4c × 128o</td><td>44,354</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>2c × 8o</td><td>41,842</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>1c × 512o</td><td>39,042</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>1c × 32o</td><td>38,547</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>node-opcua-fronts-2</td><td>1c × 8o</td><td>27,582</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>2c × 512o</td><td>29,950</td><td>29,781</td><td>154</td><td>3</td><td>0</td></tr><tr><td>o6-python</td><td>1c × 512o</td><td>29,784</td><td>29,683</td><td>120</td><td>3</td><td>0</td></tr><tr><td>o6-python</td><td>4c × 512o</td><td>29,606</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>16c × 128o</td><td>27,561</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>4c × 128o</td><td>27,466</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>8c × 128o</td><td>27,443</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>2c × 128o</td><td>27,308</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>16c × 32o</td><td>27,242</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>1c × 128o</td><td>27,106</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>8c × 32o</td><td>26,826</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>4c × 32o</td><td>26,671</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>2c × 32o</td><td>26,645</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>1c × 32o</td><td>26,547</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>16c × 8o</td><td>25,478</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>4c × 8o</td><td>25,270</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>8c × 8o</td><td>25,251</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>2c × 8o</td><td>24,983</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>o6-python</td><td>1c × 8o</td><td>24,403</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>4c × 512o</td><td>63,213</td><td>57,289</td><td>2,970</td><td>3</td><td>0</td></tr><tr><td>open62541</td><td>2c × 512o</td><td>55,524</td><td>55,495</td><td>51</td><td>3</td><td>0</td></tr><tr><td>open62541</td><td>4c × 128o</td><td>54,569</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>8c × 128o</td><td>54,547</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>16c × 128o</td><td>54,543</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>2c × 128o</td><td>54,515</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>16c × 32o</td><td>53,746</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>1c × 32o</td><td>53,724</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>8c × 32o</td><td>53,702</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>2c × 32o</td><td>53,556</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>1c × 128o</td><td>53,331</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>4c × 32o</td><td>53,216</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>16c × 8o</td><td>50,860</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>4c × 8o</td><td>50,666</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>2c × 8o</td><td>50,411</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>8c × 8o</td><td>50,237</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>1c × 8o</td><td>47,969</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>open62541</td><td>1c × 512o</td><td>38,731</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>s2opc</td><td>1c × 8o</td><td>25,567</td><td>25,511</td><td>45</td><td>3</td><td>0</td></tr><tr><td>s2opc</td><td>2c × 32o</td><td>25,428</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>s2opc</td><td>4c × 8o</td><td>24,574</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>s2opc</td><td>2c × 8o</td><td>23,592</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>s2opc</td><td>1c × 32o</td><td>22,302</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>s2opc</td><td>8c × 8o</td><td>21,323</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>ua-dotnet</td><td>4c × 32o</td><td>31,103</td><td>29,083</td><td>3,355</td><td>3</td><td>0</td></tr><tr><td>ua-dotnet</td><td>8c × 8o</td><td>30,448</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>ua-dotnet</td><td>16c × 8o</td><td>30,393</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>ua-dotnet</td><td>2c × 32o</td><td>29,010</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>ua-dotnet</td><td>4c × 8o</td><td>28,124</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>ua-dotnet</td><td>2c × 8o</td><td>25,320</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>ua-dotnet</td><td>1c × 128o</td><td>20,783</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>ua-dotnet</td><td>1c × 32o</td><td>14,324</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr><tr><td>ua-dotnet</td><td>1c × 8o</td><td>5,357</td><td>awaiting confirmation</td><td>unknown (fewer than two probes)</td><td>0</td><td>0</td></tr></table></div></details>
+<details><summary>Probe details (258 probes)</summary><div class="tablewrap">
+<table><tr><th>SDK</th><th>Clients</th><th>Outstanding/client</th><th>Phase</th><th>Requests/s</th>
+<th>Error rate</th><th>p50 ms</th><th>p99 ms</th><th>Max client CPU</th><th>Min full-window wait</th><th>Error statuses</th><th>Probe failure</th></tr><tr><td>async-opcua</td><td>1</td><td>128</td><td>discovery</td><td>36,623</td><td>0.00%</td><td>3.456</td><td>7.168</td><td>96.1%</td><td>3.7%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>1</td><td>32</td><td>discovery</td><td>33,743</td><td>0.00%</td><td>0.896</td><td>2.304</td><td>92.9%</td><td>6.8%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>1</td><td>512</td><td>discovery</td><td>32,653</td><td>0.00%</td><td>15.872</td><td>17.408</td><td>100.1%</td><td>0.0%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>1</td><td>8</td><td>discovery</td><td>30,542</td><td>0.00%</td><td>0.256</td><td>0.672</td><td>87.0%</td><td>12.4%</td><td></td><td></td></tr><tr><td>asyncua</td><td>1</td><td>128</td><td>discovery</td><td>4,751</td><td>0.00%</td><td>27.648</td><td>27.648</td><td>17.8%</td><td>81.7%</td><td></td><td></td></tr><tr><td>asyncua</td><td>1</td><td>32</td><td>discovery</td><td>4,719</td><td>0.00%</td><td>6.912</td><td>7.168</td><td>16.8%</td><td>82.7%</td><td></td><td></td></tr><tr><td>asyncua</td><td>1</td><td>512</td><td>discovery</td><td>0</td><td>unmeasured</td><td>None</td><td>None</td><td>0.0%</td><td>0.0%</td><td></td><td>client 0 exited before &#x27;O6_CAPACITY_READY&#x27;:
+warmup failed: active=0 broken=0 refused=BadServerNotConnected
+</td></tr><tr><td>asyncua</td><td>1</td><td>8</td><td>discovery</td><td>4,592</td><td>0.00%</td><td>1.792</td><td>1.792</td><td>16.2%</td><td>83.2%</td><td></td><td></td></tr><tr><td>gopcua</td><td>1</td><td>128</td><td>discovery</td><td>9,229</td><td>0.00%</td><td>13.824</td><td>19.456</td><td>34.6%</td><td>64.5%</td><td></td><td></td></tr><tr><td>gopcua</td><td>1</td><td>32</td><td>discovery</td><td>9,197</td><td>0.00%</td><td>2.688</td><td>6.4</td><td>33.5%</td><td>65.5%</td><td></td><td></td></tr><tr><td>gopcua</td><td>1</td><td>512</td><td>discovery</td><td>9,238</td><td>0.00%</td><td>57.344</td><td>59.392</td><td>40.8%</td><td>58.6%</td><td></td><td></td></tr><tr><td>gopcua</td><td>1</td><td>8</td><td>discovery</td><td>9,131</td><td>0.00%</td><td>0.672</td><td>2.432</td><td>33.1%</td><td>65.9%</td><td></td><td></td></tr><tr><td>milo</td><td>1</td><td>128</td><td>discovery</td><td>23,332</td><td>0.00%</td><td>5.632</td><td>10.752</td><td>44.3%</td><td>55.5%</td><td></td><td></td></tr><tr><td>milo</td><td>1</td><td>32</td><td>discovery</td><td>14,330</td><td>0.00%</td><td>2.304</td><td>4.096</td><td>28.9%</td><td>70.9%</td><td></td><td></td></tr><tr><td>milo</td><td>1</td><td>512</td><td>discovery</td><td>36,607</td><td>0.00%</td><td>13.824</td><td>21.504</td><td>97.5%</td><td>2.6%</td><td></td><td></td></tr><tr><td>milo</td><td>1</td><td>8</td><td>discovery</td><td>8,552</td><td>0.00%</td><td>0.864</td><td>2.688</td><td>21.4%</td><td>78.3%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>1</td><td>128</td><td>discovery</td><td>26,755</td><td>0.00%</td><td>4.864</td><td>7.168</td><td>47.0%</td><td>52.9%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>1</td><td>32</td><td>discovery</td><td>24,677</td><td>0.00%</td><td>1.344</td><td>1.472</td><td>42.8%</td><td>57.0%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>1</td><td>512</td><td>confirmation</td><td>26,782</td><td>0.00%</td><td>19.456</td><td>21.504</td><td>67.3%</td><td>32.7%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>1</td><td>512</td><td>confirmation</td><td>27,186</td><td>0.00%</td><td>19.456</td><td>21.504</td><td>68.7%</td><td>31.2%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>1</td><td>512</td><td>confirmation</td><td>27,105</td><td>0.00%</td><td>19.456</td><td>21.504</td><td>68.2%</td><td>31.8%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>1</td><td>512</td><td>discovery</td><td>27,136</td><td>0.00%</td><td>19.456</td><td>21.504</td><td>69.3%</td><td>30.7%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>1</td><td>8</td><td>discovery</td><td>19,836</td><td>0.00%</td><td>0.4</td><td>0.496</td><td>42.2%</td><td>57.2%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>1</td><td>128</td><td>discovery</td><td>45,106</td><td>0.00%</td><td>2.944</td><td>4.352</td><td>79.7%</td><td>20.2%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>1</td><td>32</td><td>discovery</td><td>39,115</td><td>0.00%</td><td>0.832</td><td>0.896</td><td>67.8%</td><td>31.9%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>1</td><td>512</td><td>discovery</td><td>39,216</td><td>0.00%</td><td>13.312</td><td>13.824</td><td>100.1%</td><td>0.0%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>1</td><td>8</td><td>discovery</td><td>26,921</td><td>0.00%</td><td>0.32</td><td>0.384</td><td>57.5%</td><td>41.7%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>1</td><td>128</td><td>discovery</td><td>44,652</td><td>0.00%</td><td>2.944</td><td>4.352</td><td>79.3%</td><td>20.6%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>1</td><td>32</td><td>discovery</td><td>38,547</td><td>0.00%</td><td>0.864</td><td>1.024</td><td>67.0%</td><td>32.7%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>1</td><td>512</td><td>discovery</td><td>39,042</td><td>0.00%</td><td>13.312</td><td>13.824</td><td>100.0%</td><td>0.0%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>1</td><td>8</td><td>discovery</td><td>27,582</td><td>0.00%</td><td>0.304</td><td>0.368</td><td>58.4%</td><td>40.9%</td><td></td><td></td></tr><tr><td>o6-python</td><td>1</td><td>128</td><td>discovery</td><td>27,106</td><td>0.00%</td><td>4.864</td><td>4.864</td><td>85.7%</td><td>12.9%</td><td></td><td></td></tr><tr><td>o6-python</td><td>1</td><td>32</td><td>discovery</td><td>26,547</td><td>0.00%</td><td>1.216</td><td>1.28</td><td>81.8%</td><td>16.5%</td><td></td><td></td></tr><tr><td>o6-python</td><td>1</td><td>512</td><td>confirmation</td><td>29,550</td><td>0.00%</td><td>17.408</td><td>18.432</td><td>99.3%</td><td>0.7%</td><td></td><td></td></tr><tr><td>o6-python</td><td>1</td><td>512</td><td>confirmation</td><td>29,784</td><td>0.00%</td><td>17.408</td><td>18.432</td><td>99.3%</td><td>0.6%</td><td></td><td></td></tr><tr><td>o6-python</td><td>1</td><td>512</td><td>confirmation</td><td>29,716</td><td>0.00%</td><td>17.408</td><td>18.432</td><td>99.3%</td><td>0.7%</td><td></td><td></td></tr><tr><td>o6-python</td><td>1</td><td>512</td><td>discovery</td><td>29,761</td><td>0.00%</td><td>17.408</td><td>18.432</td><td>99.3%</td><td>0.7%</td><td></td><td></td></tr><tr><td>o6-python</td><td>1</td><td>8</td><td>discovery</td><td>24,403</td><td>0.00%</td><td>0.336</td><td>0.368</td><td>75.6%</td><td>22.7%</td><td></td><td></td></tr><tr><td>open62541</td><td>1</td><td>128</td><td>discovery</td><td>53,331</td><td>0.00%</td><td>2.432</td><td>2.56</td><td>99.2%</td><td>0.8%</td><td></td><td></td></tr><tr><td>open62541</td><td>1</td><td>32</td><td>discovery</td><td>53,724</td><td>0.00%</td><td>0.608</td><td>0.672</td><td>99.9%</td><td>0.1%</td><td></td><td></td></tr><tr><td>open62541</td><td>1</td><td>512</td><td>discovery</td><td>38,731</td><td>0.00%</td><td>13.312</td><td>13.312</td><td>100.0%</td><td>0.0%</td><td></td><td></td></tr><tr><td>open62541</td><td>1</td><td>8</td><td>discovery</td><td>47,969</td><td>0.00%</td><td>0.168</td><td>0.2</td><td>100.0%</td><td>0.0%</td><td></td><td></td></tr><tr><td>s2opc</td><td>1</td><td>128</td><td>discovery</td><td>13,686</td><td>50.60%</td><td>4.608</td><td>6.144</td><td>54.9%</td><td>45.0%</td><td>0x80ee0000 Unknown StatusCode: 14088</td><td></td></tr><tr><td>s2opc</td><td>1</td><td>32</td><td>discovery</td><td>22,302</td><td>0.00%</td><td>1.408</td><td>2.304</td><td>49.7%</td><td>50.1%</td><td></td><td></td></tr><tr><td>s2opc</td><td>1</td><td>8</td><td>confirmation</td><td>25,558</td><td>0.00%</td><td>0.304</td><td>0.48</td><td>67.4%</td><td>32.0%</td><td></td><td></td></tr><tr><td>s2opc</td><td>1</td><td>8</td><td>confirmation</td><td>25,508</td><td>0.00%</td><td>0.304</td><td>0.48</td><td>67.0%</td><td>32.4%</td><td></td><td></td></tr><tr><td>s2opc</td><td>1</td><td>8</td><td>confirmation</td><td>25,467</td><td>0.00%</td><td>0.32</td><td>0.48</td><td>66.7%</td><td>32.7%</td><td></td><td></td></tr><tr><td>s2opc</td><td>1</td><td>8</td><td>discovery</td><td>25,567</td><td>0.00%</td><td>0.304</td><td>0.48</td><td>67.6%</td><td>31.8%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>1</td><td>128</td><td>discovery</td><td>20,783</td><td>0.00%</td><td>6.144</td><td>11.776</td><td>56.8%</td><td>42.9%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>1</td><td>32</td><td>discovery</td><td>14,324</td><td>0.00%</td><td>2.176</td><td>5.376</td><td>37.1%</td><td>62.7%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>1</td><td>512</td><td>discovery</td><td>20,953</td><td>0.03%</td><td>24.576</td><td>32.768</td><td>68.8%</td><td>31.1%</td><td>0x80ee0000 Unknown StatusCode: 7</td><td></td></tr><tr><td>ua-dotnet</td><td>1</td><td>8</td><td>discovery</td><td>5,357</td><td>0.00%</td><td>1.344</td><td>4.864</td><td>18.8%</td><td>80.9%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>16</td><td>128</td><td>discovery</td><td>69,782</td><td>0.00%</td><td>13.824</td><td>118.784</td><td>14.1%</td><td>84.4%</td><td></td><td>Client missed the shared start by 19.798ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>async-opcua</td><td>16</td><td>32</td><td>discovery</td><td>78,974</td><td>0.00%</td><td>6.656</td><td>12.8</td><td>11.8%</td><td>87.6%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>16</td><td>8</td><td>discovery</td><td>68,268</td><td>0.00%</td><td>1.856</td><td>3.328</td><td>10.5%</td><td>89.1%</td><td></td><td></td></tr><tr><td>asyncua</td><td>16</td><td>128</td><td>discovery</td><td>4,628</td><td>0.00%</td><td>442.368</td><td>458.752</td><td>2.8%</td><td>97.0%</td><td></td><td></td></tr><tr><td>asyncua</td><td>16</td><td>32</td><td>discovery</td><td>4,680</td><td>0.00%</td><td>110.592</td><td>110.592</td><td>2.2%</td><td>97.4%</td><td></td><td></td></tr><tr><td>asyncua</td><td>16</td><td>512</td><td>discovery</td><td>0</td><td>unmeasured</td><td>None</td><td>None</td><td>0.0%</td><td>0.0%</td><td></td><td>client 0 exited before &#x27;O6_CAPACITY_READY&#x27;:
+warmup failed: active=0 broken=0 refused=BadServerNotConnected
+</td></tr><tr><td>asyncua</td><td>16</td><td>8</td><td>discovery</td><td>4,641</td><td>0.00%</td><td>27.648</td><td>28.672</td><td>2.1%</td><td>97.7%</td><td></td><td></td></tr><tr><td>gopcua</td><td>16</td><td>128</td><td>discovery</td><td>11,929</td><td>0.00%</td><td>172.032</td><td>212.992</td><td>5.2%</td><td>94.6%</td><td></td><td></td></tr><tr><td>gopcua</td><td>16</td><td>32</td><td>discovery</td><td>11,796</td><td>0.00%</td><td>47.104</td><td>69.632</td><td>4.9%</td><td>94.6%</td><td></td><td></td></tr><tr><td>gopcua</td><td>16</td><td>512</td><td>discovery</td><td>11,449</td><td>0.00%</td><td>491.52</td><td>884.736</td><td>7.4%</td><td>88.2%</td><td></td><td>Client missed the shared start by 26.281ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>gopcua</td><td>16</td><td>8</td><td>discovery</td><td>11,951</td><td>0.00%</td><td>8.704</td><td>24.576</td><td>4.5%</td><td>95.3%</td><td></td><td></td></tr><tr><td>milo</td><td>16</td><td>128</td><td>discovery</td><td>60,459</td><td>0.00%</td><td>30.72</td><td>86.016</td><td>9.7%</td><td>87.0%</td><td></td><td>Client missed the shared start by 18.440ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>milo</td><td>16</td><td>32</td><td>discovery</td><td>57,260</td><td>0.00%</td><td>8.704</td><td>21.504</td><td>9.0%</td><td>90.6%</td><td></td><td></td></tr><tr><td>milo</td><td>16</td><td>8</td><td>discovery</td><td>47,929</td><td>0.00%</td><td>2.176</td><td>10.24</td><td>10.7%</td><td>89.1%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>16</td><td>8</td><td>discovery</td><td>0</td><td>unmeasured</td><td>None</td><td>None</td><td>0.0%</td><td>0.0%</td><td></td><td>client 6 exited before &#x27;O6_CAPACITY_CONNECTED&#x27;:
+connect failed: BadTimeout
+</td></tr><tr><td>node-opcua-fronts</td><td>16</td><td>128</td><td>discovery</td><td>44,441</td><td>0.00%</td><td>47.104</td><td>49.152</td><td>6.6%</td><td>91.8%</td><td></td><td>Client missed the shared start by 22.822ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>node-opcua-fronts</td><td>16</td><td>32</td><td>discovery</td><td>40,945</td><td>0.00%</td><td>12.8</td><td>13.824</td><td>5.8%</td><td>93.9%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>16</td><td>8</td><td>discovery</td><td>33,136</td><td>0.00%</td><td>3.968</td><td>5.12</td><td>5.3%</td><td>94.5%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>16</td><td>128</td><td>discovery</td><td>65,241</td><td>0.00%</td><td>31.744</td><td>110.592</td><td>13.7%</td><td>83.1%</td><td></td><td>Client missed the shared start by 25.536ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>node-opcua-fronts-2</td><td>16</td><td>32</td><td>discovery</td><td>67,787</td><td>0.00%</td><td>7.424</td><td>12.288</td><td>10.0%</td><td>89.4%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>16</td><td>8</td><td>discovery</td><td>53,865</td><td>0.00%</td><td>2.432</td><td>4.608</td><td>8.6%</td><td>91.1%</td><td></td><td></td></tr><tr><td>o6-python</td><td>16</td><td>128</td><td>discovery</td><td>27,561</td><td>0.00%</td><td>77.824</td><td>77.824</td><td>7.1%</td><td>92.8%</td><td></td><td></td></tr><tr><td>o6-python</td><td>16</td><td>32</td><td>discovery</td><td>27,242</td><td>0.00%</td><td>19.456</td><td>19.456</td><td>6.5%</td><td>93.2%</td><td></td><td></td></tr><tr><td>o6-python</td><td>16</td><td>512</td><td>discovery</td><td>29,539</td><td>0.00%</td><td>278.528</td><td>393.216</td><td>8.4%</td><td>89.6%</td><td></td><td>Client missed the shared start by 24.275ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>o6-python</td><td>16</td><td>8</td><td>discovery</td><td>25,478</td><td>0.00%</td><td>5.12</td><td>5.376</td><td>6.2%</td><td>93.6%</td><td></td><td></td></tr><tr><td>open62541</td><td>16</td><td>128</td><td>discovery</td><td>54,543</td><td>0.00%</td><td>38.912</td><td>49.152</td><td>8.1%</td><td>91.3%</td><td></td><td></td></tr><tr><td>open62541</td><td>16</td><td>32</td><td>discovery</td><td>53,746</td><td>0.00%</td><td>9.728</td><td>10.24</td><td>8.3%</td><td>91.2%</td><td></td><td></td></tr><tr><td>open62541</td><td>16</td><td>512</td><td>discovery</td><td>61,068</td><td>0.00%</td><td>147.456</td><td>155.648</td><td>11.7%</td><td>81.0%</td><td></td><td>Client missed the shared start by 26.143ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>open62541</td><td>16</td><td>8</td><td>discovery</td><td>50,860</td><td>0.00%</td><td>2.56</td><td>2.688</td><td>8.8%</td><td>90.9%</td><td></td><td></td></tr><tr><td>s2opc</td><td>16</td><td>8</td><td>discovery</td><td>16,746</td><td>37.29%</td><td>4.864</td><td>6.912</td><td>6.0%</td><td>93.9%</td><td>0x80ee0000 Unknown StatusCode: 10001</td><td></td></tr><tr><td>ua-dotnet</td><td>16</td><td>32</td><td>discovery</td><td>16,254</td><td>35.33%</td><td>22.528</td><td>131.072</td><td>5.3%</td><td>94.2%</td><td>0x80ee0000 Unknown StatusCode: 9107</td><td></td></tr><tr><td>ua-dotnet</td><td>16</td><td>8</td><td>discovery</td><td>30,393</td><td>0.00%</td><td>3.456</td><td>17.408</td><td>6.1%</td><td>93.7%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>2</td><td>128</td><td>discovery</td><td>76,964</td><td>0.00%</td><td>3.2</td><td>7.936</td><td>89.1%</td><td>10.8%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>2</td><td>32</td><td>discovery</td><td>73,668</td><td>0.00%</td><td>0.864</td><td>2.56</td><td>86.4%</td><td>13.3%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>2</td><td>512</td><td>discovery</td><td>67,918</td><td>0.00%</td><td>14.848</td><td>16.384</td><td>100.0%</td><td>0.1%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>2</td><td>8</td><td>discovery</td><td>59,516</td><td>0.00%</td><td>0.272</td><td>0.768</td><td>82.7%</td><td>16.6%</td><td></td><td></td></tr><tr><td>asyncua</td><td>2</td><td>128</td><td>discovery</td><td>4,744</td><td>0.00%</td><td>55.296</td><td>55.296</td><td>9.8%</td><td>89.9%</td><td></td><td></td></tr><tr><td>asyncua</td><td>2</td><td>32</td><td>confirmation</td><td>4,785</td><td>0.00%</td><td>13.824</td><td>13.824</td><td>9.0%</td><td>90.7%</td><td></td><td></td></tr><tr><td>asyncua</td><td>2</td><td>32</td><td>confirmation</td><td>4,778</td><td>0.00%</td><td>13.824</td><td>13.824</td><td>9.1%</td><td>90.6%</td><td></td><td></td></tr><tr><td>asyncua</td><td>2</td><td>32</td><td>confirmation</td><td>4,740</td><td>0.00%</td><td>13.824</td><td>13.824</td><td>8.9%</td><td>90.7%</td><td></td><td></td></tr><tr><td>asyncua</td><td>2</td><td>32</td><td>discovery</td><td>4,763</td><td>0.00%</td><td>13.824</td><td>13.824</td><td>9.2%</td><td>90.5%</td><td></td><td></td></tr><tr><td>asyncua</td><td>2</td><td>512</td><td>discovery</td><td>0</td><td>unmeasured</td><td>None</td><td>None</td><td>0.0%</td><td>0.0%</td><td></td><td>client 0 exited before &#x27;O6_CAPACITY_READY&#x27;:
+warmup failed: active=0 broken=0 refused=BadServerNotConnected
+</td></tr><tr><td>asyncua</td><td>2</td><td>8</td><td>discovery</td><td>4,665</td><td>0.00%</td><td>3.456</td><td>3.584</td><td>8.6%</td><td>91.1%</td><td></td><td></td></tr><tr><td>gopcua</td><td>2</td><td>128</td><td>discovery</td><td>9,994</td><td>0.00%</td><td>24.576</td><td>51.2</td><td>19.9%</td><td>79.6%</td><td></td><td></td></tr><tr><td>gopcua</td><td>2</td><td>32</td><td>discovery</td><td>10,055</td><td>0.00%</td><td>5.12</td><td>23.552</td><td>18.9%</td><td>80.6%</td><td></td><td></td></tr><tr><td>gopcua</td><td>2</td><td>512</td><td>discovery</td><td>10,025</td><td>0.00%</td><td>98.304</td><td>147.456</td><td>24.2%</td><td>75.3%</td><td></td><td></td></tr><tr><td>gopcua</td><td>2</td><td>8</td><td>discovery</td><td>10,166</td><td>0.00%</td><td>0.96</td><td>16.384</td><td>19.9%</td><td>79.5%</td><td></td><td></td></tr><tr><td>milo</td><td>2</td><td>128</td><td>discovery</td><td>58,344</td><td>0.00%</td><td>3.584</td><td>13.312</td><td>61.9%</td><td>38.0%</td><td></td><td></td></tr><tr><td>milo</td><td>2</td><td>32</td><td>discovery</td><td>56,599</td><td>0.00%</td><td>1.088</td><td>3.072</td><td>54.9%</td><td>44.9%</td><td></td><td></td></tr><tr><td>milo</td><td>2</td><td>512</td><td>discovery</td><td>59,497</td><td>0.00%</td><td>14.336</td><td>36.864</td><td>83.2%</td><td>16.9%</td><td></td><td></td></tr><tr><td>milo</td><td>2</td><td>8</td><td>discovery</td><td>41,998</td><td>0.00%</td><td>0.304</td><td>1.664</td><td>51.7%</td><td>47.8%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>2</td><td>128</td><td>confirmation</td><td>26,726</td><td>0.00%</td><td>9.728</td><td>12.8</td><td>23.8%</td><td>76.1%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>2</td><td>128</td><td>confirmation</td><td>27,330</td><td>0.00%</td><td>9.728</td><td>12.288</td><td>24.4%</td><td>75.5%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>2</td><td>128</td><td>confirmation</td><td>27,338</td><td>0.00%</td><td>9.728</td><td>12.288</td><td>24.1%</td><td>75.8%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>2</td><td>128</td><td>discovery</td><td>27,334</td><td>0.00%</td><td>9.728</td><td>12.288</td><td>24.5%</td><td>75.4%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>2</td><td>32</td><td>discovery</td><td>25,989</td><td>0.00%</td><td>2.56</td><td>2.688</td><td>22.1%</td><td>77.8%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>2</td><td>512</td><td>discovery</td><td>26,441</td><td>0.00%</td><td>38.912</td><td>47.104</td><td>34.9%</td><td>65.0%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>2</td><td>8</td><td>discovery</td><td>22,304</td><td>0.00%</td><td>0.736</td><td>0.8</td><td>20.7%</td><td>79.1%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>2</td><td>128</td><td>confirmation</td><td>46,618</td><td>0.00%</td><td>5.632</td><td>6.656</td><td>43.6%</td><td>56.4%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>2</td><td>128</td><td>confirmation</td><td>46,124</td><td>0.00%</td><td>5.632</td><td>6.656</td><td>41.5%</td><td>58.4%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>2</td><td>128</td><td>confirmation</td><td>46,128</td><td>0.00%</td><td>5.632</td><td>6.656</td><td>41.5%</td><td>58.4%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>2</td><td>128</td><td>discovery</td><td>45,891</td><td>0.00%</td><td>5.632</td><td>6.4</td><td>41.7%</td><td>58.2%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>2</td><td>32</td><td>discovery</td><td>43,495</td><td>0.00%</td><td>1.472</td><td>2.176</td><td>37.0%</td><td>62.9%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>2</td><td>512</td><td>discovery</td><td>45,378</td><td>0.00%</td><td>22.528</td><td>31.744</td><td>59.8%</td><td>40.2%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>2</td><td>8</td><td>discovery</td><td>33,514</td><td>0.00%</td><td>0.48</td><td>0.512</td><td>31.8%</td><td>68.0%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>2</td><td>128</td><td>confirmation</td><td>43,802</td><td>0.00%</td><td>5.888</td><td>6.912</td><td>39.4%</td><td>60.5%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>2</td><td>128</td><td>confirmation</td><td>71,794</td><td>0.00%</td><td>3.328</td><td>5.888</td><td>75.6%</td><td>24.3%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>2</td><td>128</td><td>confirmation</td><td>43,439</td><td>0.00%</td><td>5.888</td><td>6.912</td><td>38.6%</td><td>61.3%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>2</td><td>128</td><td>discovery</td><td>70,451</td><td>0.00%</td><td>3.328</td><td>6.4</td><td>73.6%</td><td>26.3%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>2</td><td>32</td><td>discovery</td><td>62,212</td><td>0.00%</td><td>0.928</td><td>1.984</td><td>59.0%</td><td>40.7%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>2</td><td>512</td><td>discovery</td><td>70,241</td><td>0.00%</td><td>14.336</td><td>17.408</td><td>99.3%</td><td>0.7%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>2</td><td>8</td><td>discovery</td><td>41,842</td><td>0.00%</td><td>0.352</td><td>1.216</td><td>54.1%</td><td>45.2%</td><td></td><td></td></tr><tr><td>o6-python</td><td>2</td><td>128</td><td>discovery</td><td>27,308</td><td>0.00%</td><td>9.728</td><td>10.24</td><td>43.7%</td><td>55.5%</td><td></td><td></td></tr><tr><td>o6-python</td><td>2</td><td>32</td><td>discovery</td><td>26,645</td><td>0.00%</td><td>2.432</td><td>2.56</td><td>41.7%</td><td>57.3%</td><td></td><td></td></tr><tr><td>o6-python</td><td>2</td><td>512</td><td>confirmation</td><td>29,744</td><td>0.00%</td><td>34.816</td><td>36.864</td><td>50.6%</td><td>49.3%</td><td></td><td></td></tr><tr><td>o6-python</td><td>2</td><td>512</td><td>confirmation</td><td>29,950</td><td>0.00%</td><td>34.816</td><td>34.816</td><td>50.6%</td><td>49.4%</td><td></td><td></td></tr><tr><td>o6-python</td><td>2</td><td>512</td><td>confirmation</td><td>29,650</td><td>0.00%</td><td>34.816</td><td>36.864</td><td>50.9%</td><td>49.1%</td><td></td><td></td></tr><tr><td>o6-python</td><td>2</td><td>512</td><td>discovery</td><td>29,684</td><td>0.00%</td><td>34.816</td><td>36.864</td><td>51.0%</td><td>49.0%</td><td></td><td></td></tr><tr><td>o6-python</td><td>2</td><td>8</td><td>discovery</td><td>24,983</td><td>0.00%</td><td>0.672</td><td>0.672</td><td>38.9%</td><td>60.2%</td><td></td><td></td></tr><tr><td>open62541</td><td>2</td><td>128</td><td>discovery</td><td>54,515</td><td>0.00%</td><td>4.864</td><td>4.864</td><td>55.1%</td><td>44.8%</td><td></td><td></td></tr><tr><td>open62541</td><td>2</td><td>32</td><td>discovery</td><td>53,556</td><td>0.00%</td><td>1.216</td><td>1.28</td><td>56.5%</td><td>43.4%</td><td></td><td></td></tr><tr><td>open62541</td><td>2</td><td>512</td><td>confirmation</td><td>55,524</td><td>0.00%</td><td>18.432</td><td>19.456</td><td>70.5%</td><td>29.5%</td><td></td><td></td></tr><tr><td>open62541</td><td>2</td><td>512</td><td>confirmation</td><td>55,524</td><td>0.00%</td><td>18.432</td><td>19.456</td><td>70.9%</td><td>29.1%</td><td></td><td></td></tr><tr><td>open62541</td><td>2</td><td>512</td><td>confirmation</td><td>55,436</td><td>0.00%</td><td>19.456</td><td>19.456</td><td>70.6%</td><td>29.4%</td><td></td><td></td></tr><tr><td>open62541</td><td>2</td><td>512</td><td>discovery</td><td>54,597</td><td>0.00%</td><td>18.432</td><td>26.624</td><td>70.0%</td><td>30.0%</td><td></td><td></td></tr><tr><td>open62541</td><td>2</td><td>8</td><td>discovery</td><td>50,411</td><td>0.00%</td><td>0.32</td><td>0.368</td><td>61.4%</td><td>38.2%</td><td></td><td></td></tr><tr><td>s2opc</td><td>2</td><td>128</td><td>discovery</td><td>8,441</td><td>76.08%</td><td>7.168</td><td>9.728</td><td>35.1%</td><td>64.8%</td><td>0x80ee0000 Unknown StatusCode: 27216</td><td></td></tr><tr><td>s2opc</td><td>2</td><td>32</td><td>discovery</td><td>25,428</td><td>0.00%</td><td>2.432</td><td>4.352</td><td>32.4%</td><td>67.4%</td><td></td><td></td></tr><tr><td>s2opc</td><td>2</td><td>8</td><td>discovery</td><td>23,592</td><td>0.00%</td><td>0.672</td><td>1.024</td><td>31.4%</td><td>68.3%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>2</td><td>128</td><td>discovery</td><td>26,368</td><td>3.50%</td><td>9.216</td><td>22.528</td><td>33.9%</td><td>65.9%</td><td>0x80ee0000 Unknown StatusCode: 965</td><td></td></tr><tr><td>ua-dotnet</td><td>2</td><td>32</td><td>discovery</td><td>29,010</td><td>0.00%</td><td>2.048</td><td>4.608</td><td>36.9%</td><td>62.9%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>2</td><td>8</td><td>discovery</td><td>25,320</td><td>0.00%</td><td>0.544</td><td>2.56</td><td>35.6%</td><td>64.1%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>4</td><td>128</td><td>discovery</td><td>80,433</td><td>0.00%</td><td>6.144</td><td>13.312</td><td>42.9%</td><td>51.5%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>4</td><td>32</td><td>confirmation</td><td>80,918</td><td>0.00%</td><td>1.6</td><td>2.816</td><td>40.4%</td><td>59.2%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>4</td><td>32</td><td>confirmation</td><td>80,724</td><td>0.00%</td><td>1.6</td><td>2.816</td><td>40.7%</td><td>59.1%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>4</td><td>32</td><td>confirmation</td><td>80,862</td><td>0.00%</td><td>1.6</td><td>2.816</td><td>40.5%</td><td>59.2%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>4</td><td>32</td><td>discovery</td><td>81,553</td><td>0.00%</td><td>1.6</td><td>2.816</td><td>41.2%</td><td>58.5%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>4</td><td>512</td><td>discovery</td><td>68,713</td><td>0.00%</td><td>29.696</td><td>34.816</td><td>50.1%</td><td>44.5%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>4</td><td>8</td><td>discovery</td><td>66,664</td><td>0.00%</td><td>0.496</td><td>0.864</td><td>40.4%</td><td>59.1%</td><td></td><td></td></tr><tr><td>asyncua</td><td>4</td><td>128</td><td>discovery</td><td>4,740</td><td>0.00%</td><td>110.592</td><td>110.592</td><td>5.5%</td><td>94.3%</td><td></td><td></td></tr><tr><td>asyncua</td><td>4</td><td>32</td><td>confirmation</td><td>4,804</td><td>0.00%</td><td>26.624</td><td>27.648</td><td>5.1%</td><td>94.7%</td><td></td><td></td></tr><tr><td>asyncua</td><td>4</td><td>32</td><td>confirmation</td><td>4,806</td><td>0.00%</td><td>26.624</td><td>27.648</td><td>5.1%</td><td>94.7%</td><td></td><td></td></tr><tr><td>asyncua</td><td>4</td><td>32</td><td>confirmation</td><td>4,784</td><td>0.00%</td><td>27.648</td><td>27.648</td><td>5.1%</td><td>94.7%</td><td></td><td></td></tr><tr><td>asyncua</td><td>4</td><td>32</td><td>discovery</td><td>4,765</td><td>0.00%</td><td>27.648</td><td>29.696</td><td>5.2%</td><td>94.6%</td><td></td><td></td></tr><tr><td>asyncua</td><td>4</td><td>512</td><td>discovery</td><td>0</td><td>unmeasured</td><td>None</td><td>None</td><td>0.0%</td><td>0.0%</td><td></td><td>client 0 exited before &#x27;O6_CAPACITY_READY&#x27;:
+warmup failed: active=0 broken=0 refused=BadServerNotConnected
+</td></tr><tr><td>asyncua</td><td>4</td><td>8</td><td>discovery</td><td>4,651</td><td>0.00%</td><td>6.912</td><td>7.168</td><td>4.9%</td><td>94.9%</td><td></td><td></td></tr><tr><td>gopcua</td><td>4</td><td>128</td><td>discovery</td><td>12,071</td><td>0.00%</td><td>43.008</td><td>73.728</td><td>13.5%</td><td>86.1%</td><td></td><td></td></tr><tr><td>gopcua</td><td>4</td><td>32</td><td>discovery</td><td>12,026</td><td>0.00%</td><td>7.168</td><td>23.552</td><td>13.0%</td><td>86.6%</td><td></td><td></td></tr><tr><td>gopcua</td><td>4</td><td>512</td><td>discovery</td><td>11,965</td><td>0.00%</td><td>163.84</td><td>237.568</td><td>16.3%</td><td>82.8%</td><td></td><td></td></tr><tr><td>gopcua</td><td>4</td><td>8</td><td>discovery</td><td>12,050</td><td>0.00%</td><td>1.344</td><td>19.456</td><td>12.6%</td><td>87.0%</td><td></td><td></td></tr><tr><td>milo</td><td>4</td><td>128</td><td>confirmation</td><td>60,316</td><td>0.00%</td><td>8.192</td><td>21.504</td><td>30.5%</td><td>67.9%</td><td></td><td></td></tr><tr><td>milo</td><td>4</td><td>128</td><td>confirmation</td><td>59,990</td><td>0.00%</td><td>8.704</td><td>20.48</td><td>30.8%</td><td>67.8%</td><td></td><td></td></tr><tr><td>milo</td><td>4</td><td>128</td><td>confirmation</td><td>60,934</td><td>0.00%</td><td>8.192</td><td>21.504</td><td>31.2%</td><td>67.6%</td><td></td><td></td></tr><tr><td>milo</td><td>4</td><td>128</td><td>discovery</td><td>60,536</td><td>0.00%</td><td>7.424</td><td>24.576</td><td>31.4%</td><td>67.1%</td><td></td><td></td></tr><tr><td>milo</td><td>4</td><td>32</td><td>discovery</td><td>43,676</td><td>0.00%</td><td>2.56</td><td>11.264</td><td>29.6%</td><td>70.2%</td><td></td><td></td></tr><tr><td>milo</td><td>4</td><td>512</td><td>discovery</td><td>57,400</td><td>0.00%</td><td>34.816</td><td>77.824</td><td>42.2%</td><td>56.3%</td><td></td><td></td></tr><tr><td>milo</td><td>4</td><td>8</td><td>discovery</td><td>41,276</td><td>0.00%</td><td>0.368</td><td>5.888</td><td>28.4%</td><td>71.3%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>4</td><td>128</td><td>discovery</td><td>26,916</td><td>0.00%</td><td>14.336</td><td>34.816</td><td>16.6%</td><td>83.3%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>4</td><td>32</td><td>discovery</td><td>25,854</td><td>0.00%</td><td>3.712</td><td>7.68</td><td>14.9%</td><td>85.0%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>4</td><td>512</td><td>discovery</td><td>26,606</td><td>0.00%</td><td>59.392</td><td>139.264</td><td>23.3%</td><td>75.7%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>4</td><td>8</td><td>discovery</td><td>22,272</td><td>0.00%</td><td>1.088</td><td>2.304</td><td>13.7%</td><td>86.2%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>4</td><td>128</td><td>confirmation</td><td>44,776</td><td>0.00%</td><td>11.776</td><td>12.8</td><td>21.2%</td><td>78.6%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>4</td><td>128</td><td>confirmation</td><td>45,386</td><td>0.00%</td><td>11.264</td><td>12.8</td><td>21.6%</td><td>78.4%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>4</td><td>128</td><td>confirmation</td><td>45,064</td><td>0.00%</td><td>11.776</td><td>12.8</td><td>21.2%</td><td>78.5%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>4</td><td>128</td><td>discovery</td><td>46,074</td><td>0.00%</td><td>11.264</td><td>12.288</td><td>22.0%</td><td>77.6%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>4</td><td>32</td><td>discovery</td><td>43,199</td><td>0.00%</td><td>3.072</td><td>3.84</td><td>19.6%</td><td>80.2%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>4</td><td>512</td><td>discovery</td><td>43,596</td><td>0.00%</td><td>47.104</td><td>49.152</td><td>30.5%</td><td>68.8%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>4</td><td>8</td><td>discovery</td><td>34,610</td><td>0.00%</td><td>0.928</td><td>0.992</td><td>16.6%</td><td>83.3%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>4</td><td>128</td><td>discovery</td><td>44,354</td><td>0.00%</td><td>11.776</td><td>12.8</td><td>21.1%</td><td>78.7%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>4</td><td>32</td><td>discovery</td><td>65,874</td><td>0.00%</td><td>2.56</td><td>3.712</td><td>51.2%</td><td>48.6%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>4</td><td>512</td><td>discovery</td><td>69,853</td><td>0.00%</td><td>29.696</td><td>51.2</td><td>87.3%</td><td>11.9%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>4</td><td>8</td><td>discovery</td><td>48,051</td><td>0.00%</td><td>0.768</td><td>1.664</td><td>48.2%</td><td>51.2%</td><td></td><td></td></tr><tr><td>o6-python</td><td>4</td><td>128</td><td>discovery</td><td>27,466</td><td>0.00%</td><td>19.456</td><td>20.48</td><td>22.8%</td><td>76.7%</td><td></td><td></td></tr><tr><td>o6-python</td><td>4</td><td>32</td><td>discovery</td><td>26,671</td><td>0.00%</td><td>4.864</td><td>5.12</td><td>21.7%</td><td>77.8%</td><td></td><td></td></tr><tr><td>o6-python</td><td>4</td><td>512</td><td>discovery</td><td>29,606</td><td>0.00%</td><td>69.632</td><td>73.728</td><td>27.1%</td><td>72.4%</td><td></td><td></td></tr><tr><td>o6-python</td><td>4</td><td>8</td><td>discovery</td><td>25,270</td><td>0.00%</td><td>1.28</td><td>1.344</td><td>19.8%</td><td>79.8%</td><td></td><td></td></tr><tr><td>open62541</td><td>4</td><td>128</td><td>discovery</td><td>54,569</td><td>0.00%</td><td>9.728</td><td>9.728</td><td>28.6%</td><td>70.3%</td><td></td><td></td></tr><tr><td>open62541</td><td>4</td><td>32</td><td>discovery</td><td>53,216</td><td>0.00%</td><td>2.432</td><td>2.56</td><td>29.1%</td><td>70.7%</td><td></td><td></td></tr><tr><td>open62541</td><td>4</td><td>512</td><td>confirmation</td><td>55,596</td><td>0.00%</td><td>38.912</td><td>38.912</td><td>36.6%</td><td>63.2%</td><td></td><td></td></tr><tr><td>open62541</td><td>4</td><td>512</td><td>confirmation</td><td>60,718</td><td>0.00%</td><td>38.912</td><td>38.912</td><td>39.3%</td><td>59.8%</td><td></td><td></td></tr><tr><td>open62541</td><td>4</td><td>512</td><td>confirmation</td><td>55,553</td><td>0.00%</td><td>38.912</td><td>38.912</td><td>36.6%</td><td>63.0%</td><td></td><td></td></tr><tr><td>open62541</td><td>4</td><td>512</td><td>discovery</td><td>63,213</td><td>0.00%</td><td>36.864</td><td>38.912</td><td>40.7%</td><td>57.5%</td><td></td><td></td></tr><tr><td>open62541</td><td>4</td><td>8</td><td>discovery</td><td>50,666</td><td>0.00%</td><td>0.64</td><td>0.672</td><td>30.6%</td><td>69.1%</td><td></td><td></td></tr><tr><td>s2opc</td><td>4</td><td>32</td><td>discovery</td><td>13,742</td><td>54.18%</td><td>4.352</td><td>5.888</td><td>17.1%</td><td>82.8%</td><td>0x80ee0000 Unknown StatusCode: 16399</td><td></td></tr><tr><td>s2opc</td><td>4</td><td>8</td><td>discovery</td><td>24,574</td><td>0.00%</td><td>1.28</td><td>2.176</td><td>18.6%</td><td>81.1%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>4</td><td>128</td><td>discovery</td><td>23,307</td><td>18.86%</td><td>18.432</td><td>51.2</td><td>18.6%</td><td>81.3%</td><td>0x80ee0000 Unknown StatusCode: 5537</td><td></td></tr><tr><td>ua-dotnet</td><td>4</td><td>32</td><td>confirmation</td><td>25,210</td><td>0.00%</td><td>3.968</td><td>20.48</td><td>16.6%</td><td>83.2%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>4</td><td>32</td><td>confirmation</td><td>31,004</td><td>0.00%</td><td>3.328</td><td>13.312</td><td>20.1%</td><td>79.7%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>4</td><td>32</td><td>confirmation</td><td>31,036</td><td>0.00%</td><td>3.2</td><td>14.848</td><td>20.3%</td><td>79.5%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>4</td><td>32</td><td>discovery</td><td>31,103</td><td>0.00%</td><td>3.2</td><td>14.848</td><td>20.0%</td><td>79.8%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>4</td><td>8</td><td>discovery</td><td>28,124</td><td>0.00%</td><td>0.864</td><td>4.864</td><td>20.8%</td><td>79.1%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>8</td><td>128</td><td>discovery</td><td>73,577</td><td>0.00%</td><td>11.776</td><td>38.912</td><td>21.8%</td><td>75.8%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>8</td><td>32</td><td>confirmation</td><td>83,296</td><td>0.00%</td><td>3.2</td><td>5.376</td><td>21.2%</td><td>78.4%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>8</td><td>32</td><td>confirmation</td><td>83,976</td><td>0.00%</td><td>3.072</td><td>5.376</td><td>21.1%</td><td>78.3%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>8</td><td>32</td><td>confirmation</td><td>83,720</td><td>0.00%</td><td>3.072</td><td>5.376</td><td>21.3%</td><td>78.4%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>8</td><td>32</td><td>discovery</td><td>83,758</td><td>0.00%</td><td>3.072</td><td>5.12</td><td>21.4%</td><td>78.0%</td><td></td><td></td></tr><tr><td>async-opcua</td><td>8</td><td>512</td><td>discovery</td><td>65,608</td><td>0.00%</td><td>49.152</td><td>172.032</td><td>28.6%</td><td>64.2%</td><td></td><td>Client missed the shared start by 14.650ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>async-opcua</td><td>8</td><td>8</td><td>discovery</td><td>69,368</td><td>0.00%</td><td>0.928</td><td>1.6</td><td>20.3%</td><td>79.3%</td><td></td><td></td></tr><tr><td>asyncua</td><td>8</td><td>128</td><td>discovery</td><td>4,631</td><td>0.00%</td><td>221.184</td><td>221.184</td><td>3.4%</td><td>96.3%</td><td></td><td></td></tr><tr><td>asyncua</td><td>8</td><td>32</td><td>discovery</td><td>4,685</td><td>0.00%</td><td>55.296</td><td>55.296</td><td>3.2%</td><td>96.7%</td><td></td><td></td></tr><tr><td>asyncua</td><td>8</td><td>512</td><td>discovery</td><td>0</td><td>unmeasured</td><td>None</td><td>None</td><td>0.0%</td><td>0.0%</td><td></td><td>client 0 exited before &#x27;O6_CAPACITY_READY&#x27;:
+warmup failed: active=0 broken=0 refused=BadServerNotConnected
+</td></tr><tr><td>asyncua</td><td>8</td><td>8</td><td>discovery</td><td>4,631</td><td>0.00%</td><td>13.824</td><td>14.336</td><td>3.0%</td><td>96.8%</td><td></td><td></td></tr><tr><td>gopcua</td><td>8</td><td>128</td><td>confirmation</td><td>12,082</td><td>0.00%</td><td>86.016</td><td>126.976</td><td>7.9%</td><td>91.7%</td><td></td><td></td></tr><tr><td>gopcua</td><td>8</td><td>128</td><td>confirmation</td><td>12,018</td><td>0.00%</td><td>86.016</td><td>122.88</td><td>8.0%</td><td>91.6%</td><td></td><td></td></tr><tr><td>gopcua</td><td>8</td><td>128</td><td>confirmation</td><td>12,084</td><td>0.00%</td><td>86.016</td><td>122.88</td><td>7.6%</td><td>91.8%</td><td></td><td></td></tr><tr><td>gopcua</td><td>8</td><td>128</td><td>discovery</td><td>12,126</td><td>0.00%</td><td>86.016</td><td>118.784</td><td>7.9%</td><td>91.6%</td><td></td><td></td></tr><tr><td>gopcua</td><td>8</td><td>32</td><td>discovery</td><td>11,896</td><td>0.00%</td><td>24.576</td><td>43.008</td><td>8.0%</td><td>91.8%</td><td></td><td></td></tr><tr><td>gopcua</td><td>8</td><td>512</td><td>discovery</td><td>11,847</td><td>0.00%</td><td>327.68</td><td>425.984</td><td>10.0%</td><td>87.2%</td><td></td><td></td></tr><tr><td>gopcua</td><td>8</td><td>8</td><td>confirmation</td><td>12,018</td><td>0.00%</td><td>2.816</td><td>20.48</td><td>7.0%</td><td>92.7%</td><td></td><td></td></tr><tr><td>gopcua</td><td>8</td><td>8</td><td>confirmation</td><td>12,054</td><td>0.00%</td><td>2.816</td><td>20.48</td><td>7.3%</td><td>92.4%</td><td></td><td></td></tr><tr><td>gopcua</td><td>8</td><td>8</td><td>confirmation</td><td>12,086</td><td>0.00%</td><td>2.688</td><td>20.48</td><td>7.3%</td><td>92.4%</td><td></td><td></td></tr><tr><td>gopcua</td><td>8</td><td>8</td><td>discovery</td><td>12,186</td><td>0.00%</td><td>2.688</td><td>20.48</td><td>7.4%</td><td>92.3%</td><td></td><td></td></tr><tr><td>milo</td><td>8</td><td>128</td><td>confirmation</td><td>61,072</td><td>0.00%</td><td>15.872</td><td>36.864</td><td>17.8%</td><td>79.6%</td><td></td><td></td></tr><tr><td>milo</td><td>8</td><td>128</td><td>confirmation</td><td>60,742</td><td>0.00%</td><td>15.872</td><td>34.816</td><td>16.4%</td><td>81.5%</td><td></td><td></td></tr><tr><td>milo</td><td>8</td><td>128</td><td>confirmation</td><td>60,990</td><td>0.00%</td><td>15.872</td><td>38.912</td><td>16.3%</td><td>81.5%</td><td></td><td></td></tr><tr><td>milo</td><td>8</td><td>128</td><td>discovery</td><td>60,302</td><td>0.00%</td><td>15.872</td><td>40.96</td><td>20.0%</td><td>76.9%</td><td></td><td></td></tr><tr><td>milo</td><td>8</td><td>32</td><td>discovery</td><td>39,833</td><td>0.00%</td><td>6.144</td><td>17.408</td><td>14.4%</td><td>85.4%</td><td></td><td></td></tr><tr><td>milo</td><td>8</td><td>512</td><td>discovery</td><td>57,105</td><td>0.00%</td><td>65.536</td><td>147.456</td><td>24.7%</td><td>69.6%</td><td></td><td>Client missed the shared start by 11.865ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>milo</td><td>8</td><td>8</td><td>discovery</td><td>29,646</td><td>0.00%</td><td>1.728</td><td>8.704</td><td>15.0%</td><td>84.7%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>8</td><td>128</td><td>discovery</td><td>26,797</td><td>0.00%</td><td>34.816</td><td>73.728</td><td>8.0%</td><td>91.7%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>8</td><td>32</td><td>discovery</td><td>25,536</td><td>0.00%</td><td>9.216</td><td>18.432</td><td>7.3%</td><td>92.5%</td><td></td><td></td></tr><tr><td>node-opcua</td><td>8</td><td>512</td><td>discovery</td><td>26,362</td><td>0.00%</td><td>139.264</td><td>294.912</td><td>11.6%</td><td>86.3%</td><td></td><td>Client missed the shared start by 12.598ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>node-opcua</td><td>8</td><td>8</td><td>discovery</td><td>21,896</td><td>0.00%</td><td>2.56</td><td>5.376</td><td>7.2%</td><td>92.6%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>8</td><td>128</td><td>discovery</td><td>41,000</td><td>0.00%</td><td>23.552</td><td>30.72</td><td>10.7%</td><td>88.8%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>8</td><td>32</td><td>discovery</td><td>41,940</td><td>0.00%</td><td>6.144</td><td>7.168</td><td>10.4%</td><td>89.4%</td><td></td><td></td></tr><tr><td>node-opcua-fronts</td><td>8</td><td>512</td><td>discovery</td><td>43,666</td><td>0.00%</td><td>94.208</td><td>102.4</td><td>16.9%</td><td>80.3%</td><td></td><td>Client missed the shared start by 17.792ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>node-opcua-fronts</td><td>8</td><td>8</td><td>discovery</td><td>34,004</td><td>0.00%</td><td>1.92</td><td>2.432</td><td>9.0%</td><td>90.8%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>8</td><td>128</td><td>confirmation</td><td>71,522</td><td>0.00%</td><td>14.336</td><td>25.6</td><td>19.6%</td><td>77.7%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>8</td><td>128</td><td>confirmation</td><td>71,972</td><td>0.00%</td><td>17.408</td><td>25.6</td><td>32.4%</td><td>63.0%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>8</td><td>128</td><td>confirmation</td><td>70,599</td><td>0.00%</td><td>22.528</td><td>24.576</td><td>58.2%</td><td>40.4%</td><td></td><td>Client missed the shared start by 10.490ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>node-opcua-fronts-2</td><td>8</td><td>128</td><td>discovery</td><td>73,225</td><td>0.00%</td><td>13.824</td><td>24.576</td><td>19.9%</td><td>75.8%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>8</td><td>32</td><td>discovery</td><td>68,652</td><td>0.00%</td><td>3.968</td><td>7.168</td><td>20.5%</td><td>79.1%</td><td></td><td></td></tr><tr><td>node-opcua-fronts-2</td><td>8</td><td>512</td><td>discovery</td><td>68,647</td><td>0.00%</td><td>59.392</td><td>86.016</td><td>37.4%</td><td>59.2%</td><td></td><td>Client missed the shared start by 11.893ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>node-opcua-fronts-2</td><td>8</td><td>8</td><td>discovery</td><td>54,024</td><td>0.00%</td><td>1.344</td><td>2.944</td><td>24.0%</td><td>75.7%</td><td></td><td></td></tr><tr><td>o6-python</td><td>8</td><td>128</td><td>discovery</td><td>27,443</td><td>0.00%</td><td>38.912</td><td>38.912</td><td>12.2%</td><td>87.5%</td><td></td><td></td></tr><tr><td>o6-python</td><td>8</td><td>32</td><td>discovery</td><td>26,826</td><td>0.00%</td><td>9.728</td><td>9.728</td><td>11.6%</td><td>88.1%</td><td></td><td></td></tr><tr><td>o6-python</td><td>8</td><td>512</td><td>discovery</td><td>29,629</td><td>0.00%</td><td>139.264</td><td>237.568</td><td>14.8%</td><td>84.3%</td><td></td><td>Client missed the shared start by 10.304ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>o6-python</td><td>8</td><td>8</td><td>discovery</td><td>25,251</td><td>0.00%</td><td>2.56</td><td>2.688</td><td>11.0%</td><td>88.7%</td><td></td><td></td></tr><tr><td>open62541</td><td>8</td><td>128</td><td>discovery</td><td>54,547</td><td>0.00%</td><td>19.456</td><td>19.456</td><td>14.8%</td><td>84.7%</td><td></td><td></td></tr><tr><td>open62541</td><td>8</td><td>32</td><td>discovery</td><td>53,702</td><td>0.00%</td><td>4.864</td><td>5.12</td><td>15.3%</td><td>84.4%</td><td></td><td></td></tr><tr><td>open62541</td><td>8</td><td>512</td><td>discovery</td><td>56,321</td><td>0.00%</td><td>77.824</td><td>77.824</td><td>19.9%</td><td>77.8%</td><td></td><td>Client missed the shared start by 14.266ms (limit 10ms); generator scheduling invalidated this measurement</td></tr><tr><td>open62541</td><td>8</td><td>8</td><td>discovery</td><td>50,237</td><td>0.00%</td><td>1.28</td><td>1.344</td><td>16.2%</td><td>83.6%</td><td></td><td></td></tr><tr><td>s2opc</td><td>8</td><td>32</td><td>discovery</td><td>8,064</td><td>78.59%</td><td>6.912</td><td>10.24</td><td>12.2%</td><td>87.6%</td><td>0x80ee0000 Unknown StatusCode: 29779</td><td></td></tr><tr><td>s2opc</td><td>8</td><td>8</td><td>discovery</td><td>21,323</td><td>0.00%</td><td>3.072</td><td>4.864</td><td>9.1%</td><td>90.7%</td><td></td><td></td></tr><tr><td>ua-dotnet</td><td>8</td><td>32</td><td>discovery</td><td>23,581</td><td>5.41%</td><td>8.704</td><td>36.864</td><td>8.9%</td><td>90.9%</td><td>0x80ee0000 Unknown StatusCode: 1364</td><td></td></tr><tr><td>ua-dotnet</td><td>8</td><td>8</td><td>discovery</td><td>30,448</td><td>0.00%</td><td>1.6</td><td>10.24</td><td>11.4%</td><td>88.4%</td><td></td><td></td></tr></table></div></details>
+<details><summary>Stored search conclusions</summary><div class="tablewrap">
+<table><tr><th>SDK</th><th>Status</th><th>Stored estimate (requests/s)</th><th>Evidence / limitation</th></tr><tr><td>open62541</td><td>confirmed</td><td>60,718</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr><tr><td>o6-python</td><td>confirmed</td><td>29,950</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr><tr><td>asyncua</td><td>confirmed</td><td>4,806</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr><tr><td>ua-dotnet</td><td>variable</td><td>31,036</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr><tr><td>node-opcua</td><td>confirmed</td><td>27,338</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr><tr><td>node-opcua-fronts</td><td>confirmed</td><td>46,618</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr><tr><td>node-opcua-fronts-2</td><td>variable</td><td>71,794</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr><tr><td>milo</td><td>confirmed</td><td>61,072</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr><tr><td>s2opc</td><td>confirmed</td><td>25,558</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr><tr><td>gopcua</td><td>confirmed</td><td>12,086</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr><tr><td>async-opcua</td><td>confirmed</td><td>83,976</td><td>Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven</td></tr></table></div></details>
+<details><summary>Confirmation evidence</summary><pre>{
+  &quot;open62541&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 63213.0,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 47969.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 53724.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 53331.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 38731.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 50411.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 53556.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 54515.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 54597.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 50666.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 53216.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 54569.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 63213.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 50237.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 53702.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 54547.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 56321.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 50860.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 53746.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 54543.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 61068.0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 63213.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 54597.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 4,
+        &quot;outstanding&quot;: 512,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 57289.333333333336,
+        &quot;mean&quot;: 57289.333333333336,
+        &quot;maximum&quot;: 60718.5,
+        &quot;minimum&quot;: 55553.0,
+        &quot;variance&quot;: 8819861.083333334,
+        &quot;stddev&quot;: 2969.8250930540225,
+        &quot;spread&quot;: 0.09016512672516117,
+        &quot;generator_headroom&quot;: true
+      },
+      {
+        &quot;clients&quot;: 2,
+        &quot;outstanding&quot;: 512,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 55494.833333333336,
+        &quot;mean&quot;: 55494.833333333336,
+        &quot;maximum&quot;: 55524.0,
+        &quot;minimum&quot;: 55436.5,
+        &quot;variance&quot;: 2552.0833333333335,
+        &quot;stddev&quot;: 50.51814855409226,
+        &quot;spread&quot;: 0.0015767233586309836,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 60718.5,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;confirmed&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 4,
+      &quot;outstanding&quot;: 512
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      55553.0,
+      60718.5
+    ],
+    &quot;new_probes&quot;: 26
+  },
+  &quot;o6-python&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 29950.0,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 24403.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 26547.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27106.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 29761.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 24983.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 26645.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27308.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 29684.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 25270.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 26671.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27466.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 29606.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 25251.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 26826.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27443.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 29629.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 25478.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27242.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27561.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 29539.0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 29761.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 29684.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 1,
+        &quot;outstanding&quot;: 512,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 29683.333333333332,
+        &quot;mean&quot;: 29683.333333333332,
+        &quot;maximum&quot;: 29784.0,
+        &quot;minimum&quot;: 29550.0,
+        &quot;variance&quot;: 14489.333333333334,
+        &quot;stddev&quot;: 120.37164671687987,
+        &quot;spread&quot;: 0.007883211678832117,
+        &quot;generator_headroom&quot;: false
+      },
+      {
+        &quot;clients&quot;: 2,
+        &quot;outstanding&quot;: 512,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 29781.166666666668,
+        &quot;mean&quot;: 29781.166666666668,
+        &quot;maximum&quot;: 29950.0,
+        &quot;minimum&quot;: 29649.5,
+        &quot;variance&quot;: 23611.083333333332,
+        &quot;stddev&quot;: 153.65898390049745,
+        &quot;spread&quot;: 0.010090269577529423,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 29950.0,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;confirmed&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 2,
+      &quot;outstanding&quot;: 512
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      29649.5,
+      29950.0
+    ],
+    &quot;new_probes&quot;: 26
+  },
+  &quot;asyncua&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 4806.5,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4592.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4719.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4751.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4665.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4763.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4744.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4651.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4765.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4740.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4631.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4685.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4631.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4641.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4680.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4628.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4765.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 4763.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 4,
+        &quot;outstanding&quot;: 32,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 4798.0,
+        &quot;mean&quot;: 4798.0,
+        &quot;maximum&quot;: 4806.5,
+        &quot;minimum&quot;: 4784.0,
+        &quot;variance&quot;: 149.25,
+        &quot;stddev&quot;: 12.216791722870616,
+        &quot;spread&quot;: 0.004689453939141309,
+        &quot;generator_headroom&quot;: true
+      },
+      {
+        &quot;clients&quot;: 2,
+        &quot;outstanding&quot;: 32,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 4767.666666666667,
+        &quot;mean&quot;: 4767.666666666667,
+        &quot;maximum&quot;: 4785.0,
+        &quot;minimum&quot;: 4740.0,
+        &quot;variance&quot;: 586.3333333333334,
+        &quot;stddev&quot;: 24.214320831552005,
+        &quot;spread&quot;: 0.00943857931902398,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 4806.5,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;confirmed&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 4,
+      &quot;outstanding&quot;: 32
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      4784.0,
+      4806.5
+    ],
+    &quot;new_probes&quot;: 26
+  },
+  &quot;ua-dotnet&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 31103.0,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 5357.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 14324.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 20783.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 20953.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 25320.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 29010.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 26368.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 28124.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 31103.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 23307.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 30448.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 23581.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 30393.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 16254.0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 31103.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 4,
+        &quot;outstanding&quot;: 32,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 29083.333333333332,
+        &quot;mean&quot;: 29083.333333333332,
+        &quot;maximum&quot;: 31036.0,
+        &quot;minimum&quot;: 25209.5,
+        &quot;variance&quot;: 11255186.583333334,
+        &quot;stddev&quot;: 3354.8750473502487,
+        &quot;spread&quot;: 0.2003381088825215,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 31036.0,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;variable&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 4,
+      &quot;outstanding&quot;: 32
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      25209.5,
+      31036.0
+    ],
+    &quot;new_probes&quot;: 17
+  },
+  &quot;node-opcua&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 27338.5,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 19836.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 24677.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 26755.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27136.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 22304.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 25989.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27334.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 26441.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 22272.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 25854.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 26916.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 26606.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 21896.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 25536.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 26797.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 26362.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27334.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27136.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 2,
+        &quot;outstanding&quot;: 128,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 27131.166666666668,
+        &quot;mean&quot;: 27131.166666666668,
+        &quot;maximum&quot;: 27338.5,
+        &quot;minimum&quot;: 26725.5,
+        &quot;variance&quot;: 123444.33333333333,
+        &quot;stddev&quot;: 351.346457692878,
+        &quot;spread&quot;: 0.0225939417766775,
+        &quot;generator_headroom&quot;: true
+      },
+      {
+        &quot;clients&quot;: 1,
+        &quot;outstanding&quot;: 512,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 27024.166666666668,
+        &quot;mean&quot;: 27024.166666666668,
+        &quot;maximum&quot;: 27186.0,
+        &quot;minimum&quot;: 26781.5,
+        &quot;variance&quot;: 45805.583333333336,
+        &quot;stddev&quot;: 214.02238979446363,
+        &quot;spread&quot;: 0.01496808412223627,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 27338.5,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;confirmed&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 2,
+      &quot;outstanding&quot;: 128
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      26725.5,
+      27338.5
+    ],
+    &quot;new_probes&quot;: 23
+  },
+  &quot;node-opcua-fronts&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 46618.5,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 26921.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 39115.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 45106.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 39216.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 33514.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 43495.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 45891.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 45378.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 34610.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 43199.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 46074.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 43596.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 34004.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 41940.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 41000.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 43666.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 33136.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 40945.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 44441.0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 46074.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 45891.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 4,
+        &quot;outstanding&quot;: 128,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 45075.5,
+        &quot;mean&quot;: 45075.5,
+        &quot;maximum&quot;: 45386.0,
+        &quot;minimum&quot;: 44776.0,
+        &quot;variance&quot;: 93115.75,
+        &quot;stddev&quot;: 305.14873422644246,
+        &quot;spread&quot;: 0.01353285043981764,
+        &quot;generator_headroom&quot;: true
+      },
+      {
+        &quot;clients&quot;: 2,
+        &quot;outstanding&quot;: 128,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 46290.5,
+        &quot;mean&quot;: 46290.5,
+        &quot;maximum&quot;: 46618.5,
+        &quot;minimum&quot;: 46124.5,
+        &quot;variance&quot;: 80692.0,
+        &quot;stddev&quot;: 284.0633732109791,
+        &quot;spread&quot;: 0.01067173610135989,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 46618.5,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;confirmed&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 2,
+      &quot;outstanding&quot;: 128
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      46124.5,
+      46618.5
+    ],
+    &quot;new_probes&quot;: 25
+  },
+  &quot;node-opcua-fronts-2&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 73225.0,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 27582.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 38547.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 44652.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 39042.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 41842.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 62212.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 70451.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 70241.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 48051.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 65874.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 44354.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 69853.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 54024.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 68652.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 73225.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 68647.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 53865.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 67787.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 65241.0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 73225.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 70451.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 8,
+        &quot;outstanding&quot;: 128,
+        &quot;healthy&quot;: false,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 2,
+        &quot;rate&quot;: 71747.0,
+        &quot;mean&quot;: 71747.0,
+        &quot;maximum&quot;: 71972.5,
+        &quot;minimum&quot;: 71521.5,
+        &quot;variance&quot;: 101700.5,
+        &quot;stddev&quot;: 318.90515831513295,
+        &quot;spread&quot;: 0.006285977114025673,
+        &quot;generator_headroom&quot;: true
+      },
+      {
+        &quot;clients&quot;: 2,
+        &quot;outstanding&quot;: 128,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 53011.833333333336,
+        &quot;mean&quot;: 53011.833333333336,
+        &quot;maximum&quot;: 71794.0,
+        &quot;minimum&quot;: 43439.0,
+        &quot;variance&quot;: 264610371.58333334,
+        &quot;stddev&quot;: 16266.848852292607,
+        &quot;spread&quot;: 0.5348805769780961,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 71794.0,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;variable&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 2,
+      &quot;outstanding&quot;: 128
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      43439.0,
+      71794.0
+    ],
+    &quot;new_probes&quot;: 25
+  },
+  &quot;milo&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 61072.5,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 8552.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 14330.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 23332.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 36607.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 41998.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 56599.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 58344.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 59497.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 41276.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 43676.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 60536.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 57400.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 29646.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 39833.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 60302.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 57105.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 47929.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 57260.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 60459.0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 60536.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 60302.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 4,
+        &quot;outstanding&quot;: 128,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 60413.166666666664,
+        &quot;mean&quot;: 60413.166666666664,
+        &quot;maximum&quot;: 60933.5,
+        &quot;minimum&quot;: 59990.5,
+        &quot;variance&quot;: 229466.33333333334,
+        &quot;stddev&quot;: 479.0264432506136,
+        &quot;spread&quot;: 0.01560918011802063,
+        &quot;generator_headroom&quot;: true
+      },
+      {
+        &quot;clients&quot;: 8,
+        &quot;outstanding&quot;: 128,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 60934.666666666664,
+        &quot;mean&quot;: 60934.666666666664,
+        &quot;maximum&quot;: 61072.5,
+        &quot;minimum&quot;: 60741.5,
+        &quot;variance&quot;: 29686.583333333332,
+        &quot;stddev&quot;: 172.29794930100977,
+        &quot;spread&quot;: 0.005432047438786898,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 61072.5,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;confirmed&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 8,
+      &quot;outstanding&quot;: 128
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      60741.5,
+      61072.5
+    ],
+    &quot;new_probes&quot;: 25
+  },
+  &quot;s2opc&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 25567.0,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 25567.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 22302.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 13686.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 23592.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 25428.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 8441.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 24574.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 13742.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 21323.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 8064.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 16746.0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 25567.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 1,
+        &quot;outstanding&quot;: 8,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 25511.0,
+        &quot;mean&quot;: 25511.0,
+        &quot;maximum&quot;: 25557.5,
+        &quot;minimum&quot;: 25467.0,
+        &quot;variance&quot;: 2052.25,
+        &quot;stddev&quot;: 45.30176596999283,
+        &quot;spread&quot;: 0.003547489318333268,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 25557.5,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;confirmed&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 1,
+      &quot;outstanding&quot;: 8
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      25467.0,
+      25557.5
+    ],
+    &quot;new_probes&quot;: 14
+  },
+  &quot;gopcua&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 12186.0,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 9131.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 9197.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 9229.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 9238.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 10166.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 10055.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 9994.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 10025.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 12050.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 12026.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 12071.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 11965.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 12186.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 11896.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 12126.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 11847.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 11951.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 11796.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 11929.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 11449.0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 12186.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 12126.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 8,
+        &quot;outstanding&quot;: 8,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 12053.0,
+        &quot;mean&quot;: 12053.0,
+        &quot;maximum&quot;: 12086.5,
+        &quot;minimum&quot;: 12018.0,
+        &quot;variance&quot;: 1174.75,
+        &quot;stddev&quot;: 34.27462618322773,
+        &quot;spread&quot;: 0.00568323239027628,
+        &quot;generator_headroom&quot;: true
+      },
+      {
+        &quot;clients&quot;: 8,
+        &quot;outstanding&quot;: 128,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 12060.833333333334,
+        &quot;mean&quot;: 12060.833333333334,
+        &quot;maximum&quot;: 12083.5,
+        &quot;minimum&quot;: 12017.5,
+        &quot;variance&quot;: 1409.3333333333333,
+        &quot;stddev&quot;: 37.5410886008029,
+        &quot;spread&quot;: 0.005472258688592552,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 12086.5,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;confirmed&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 8,
+      &quot;outstanding&quot;: 8
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      12018.0,
+      12086.5
+    ],
+    &quot;new_probes&quot;: 26
+  },
+  &quot;async-opcua&quot;: {
+    &quot;highest_observed_requests_per_second&quot;: 83975.5,
+    &quot;selection&quot;: {
+      &quot;percentile&quot;: 90,
+      &quot;discoveries&quot;: [
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 30542.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 33743.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 36623.0
+        },
+        {
+          &quot;clients&quot;: 1,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 32653.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 59516.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 73668.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 76964.0
+        },
+        {
+          &quot;clients&quot;: 2,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 67918.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 66664.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 81553.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 80433.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 68713.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 69368.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 83758.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 73577.0
+        },
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 512,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 65608.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 8,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 68268.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 78974.0
+        },
+        {
+          &quot;clients&quot;: 16,
+          &quot;outstanding&quot;: 128,
+          &quot;healthy&quot;: false,
+          &quot;requests_per_second&quot;: 69782.0
+        }
+      ],
+      &quot;candidates&quot;: [
+        {
+          &quot;clients&quot;: 8,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 83758.0
+        },
+        {
+          &quot;clients&quot;: 4,
+          &quot;outstanding&quot;: 32,
+          &quot;healthy&quot;: true,
+          &quot;requests_per_second&quot;: 81553.0
+        }
+      ],
+      &quot;discovery_stop&quot;: &quot;grid_complete&quot;
+    },
+    &quot;confirmation&quot;: [
+      {
+        &quot;clients&quot;: 8,
+        &quot;outstanding&quot;: 32,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 83663.83333333333,
+        &quot;mean&quot;: 83663.83333333333,
+        &quot;maximum&quot;: 83975.5,
+        &quot;minimum&quot;: 83296.0,
+        &quot;variance&quot;: 117796.08333333333,
+        &quot;stddev&quot;: 343.2143402209956,
+        &quot;spread&quot;: 0.008121788984885943,
+        &quot;generator_headroom&quot;: true
+      },
+      {
+        &quot;clients&quot;: 4,
+        &quot;outstanding&quot;: 32,
+        &quot;healthy&quot;: true,
+        &quot;count&quot;: 3,
+        &quot;successful_count&quot;: 3,
+        &quot;rate&quot;: 80834.83333333333,
+        &quot;mean&quot;: 80834.83333333333,
+        &quot;maximum&quot;: 80918.0,
+        &quot;minimum&quot;: 80724.5,
+        &quot;variance&quot;: 9914.083333333334,
+        &quot;stddev&quot;: 99.56948997224669,
+        &quot;spread&quot;: 0.002393770012515232,
+        &quot;generator_headroom&quot;: true
+      }
+    ],
+    &quot;capacity_requests_per_second&quot;: 83975.5,
+    &quot;saturation_proven&quot;: false,
+    &quot;status&quot;: &quot;confirmed&quot;,
+    &quot;reason&quot;: &quot;Top-decile candidate completed 3 successful confirmation measurements; saturation is not proven&quot;,
+    &quot;winning_configuration&quot;: {
+      &quot;clients&quot;: 8,
+      &quot;outstanding&quot;: 32
+    },
+    &quot;observed_range_requests_per_second&quot;: [
+      83296.0,
+      83975.5
+    ],
+    &quot;new_probes&quot;: 25
+  }
+}</pre></details></section>
+
+</div></div><script>
+(() => {
+  const dark = () => (document.documentElement.getAttribute('data-theme')
+    || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  const button = document.querySelector('[data-themetoggle]');
+  const label = () => { if (button) button.textContent = dark() ? 'Light theme' : 'Dark theme'; };
+  if (button) button.addEventListener('click', () => {
+    document.documentElement.setAttribute('data-theme', dark() ? 'light' : 'dark');
+    label();
+  });
+  label();
+})();
+</script></body></html>
